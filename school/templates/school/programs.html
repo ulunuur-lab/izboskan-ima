@@ -1,0 +1,16 @@
+{% extends "school/base.html" %}{% load school_tags %}
+{% block title %}{% t "programs" %} — {{ site.short_name }}{% endblock %}
+{% block content %}
+{% t "programs" as heading %}{% include "school/parts/page_head.html" with heading=heading %}
+<section class="wrap section-sm">
+  {% if programs %}<div class="grid grid-3">
+    {% for p in programs %}
+      <a class="card program" href="{{ p.get_absolute_url }}">
+        {% if p.image %}<img class="program-img" src="{{ p.image.url }}" alt="" loading="lazy">{% else %}<span class="program-icon" aria-hidden="true">{{ p.icon }}</span>{% endif %}
+        <h3>{{ p.title }}</h3>{% if p.summary %}<p>{{ p.summary }}</p>{% endif %}
+        <span class="link-arrow">{% t "more" %} →</span>
+      </a>
+    {% endfor %}
+  </div>{% else %}<p class="empty">{% t "nothing_yet" %}</p>{% endif %}
+</section>
+{% endblock %}

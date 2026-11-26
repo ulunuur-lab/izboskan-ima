@@ -1,0 +1,17 @@
+{% extends "school/base.html" %}{% load school_tags %}
+{% block title %}{{ page.title }} — {{ site.short_name }}{% endblock %}
+{% block description %}{{ page.summary|default:page.title }}{% endblock %}
+{% block content %}
+{% include "school/parts/page_head.html" with heading=page.title lead=page.summary %}
+<section class="wrap section-sm {% if siblings|length > 1 %}with-side{% else %}narrow{% endif %}">
+  <article class="article">
+    {% if page.image %}<img class="article-img" src="{{ page.image.url }}" alt="">{% endif %}
+    <div class="prose">{{ page.body|linebreaks }}</div>
+  </article>
+  {% if siblings|length > 1 %}
+  <aside class="side"><nav>
+    {% for s in siblings %}<a href="{{ s.get_absolute_url }}" class="{% if s.pk == page.pk %}on{% endif %}">{{ s.title }}</a>{% endfor %}
+  </nav></aside>
+  {% endif %}
+</section>
+{% endblock %}

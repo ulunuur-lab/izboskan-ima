@@ -1,0 +1,95 @@
+{% extends "school/base.html" %}{% load school_tags %}
+{% block title %}{% t "admissions" %} — {{ site.short_name }}{% endblock %}
+{% block content %}
+{% t "admissions" as heading %}
+{% include "school/parts/page_head.html" with heading=heading lead=site.admissions_intro %}
+
+<section class="wrap section-sm">
+  <div class="status {% if site.admissions_open %}status-open{% else %}status-closed{% endif %}">
+    <div>
+      <p class="status-label"><span class="dot"></span>{{ site.admissions_year }} {% t "adm_for_year" %} · <strong>{% if site.admissions_open %}{% t "adm_open" %}{% else %}{% t "adm_closed" %}{% endif %}</strong></p>
+      <h2>{% t "adm_only_portal" %}</h2>
+      <p class="muted">{{ site.portal_url|cut:"https://"|cut:"/" }}</p>
+    </div>
+    <a class="btn btn-primary" href="{{ site.portal_url }}" target="_blank" rel="noopener">{% t "go_portal" %} ↗</a>
+  </div>
+
+  <div class="facts">
+    {% if site.admissions_grade %}<div class="fact"><span>🎓</span><strong>{{ site.admissions_grade }}</strong><small>{% t "grade" %}</small></div>{% endif %}
+    <div class="fact"><span>💸</span><strong>{% t "free" %}</strong><small>{% t "free_text" %}</small></div>
+    <div class="fact"><span>💻</span><strong>{% t "online" %}</strong><small>{% t "online_text" %}</small></div>
+    {% if site.exam_info %}<div class="fact"><span>📝</span><strong>{% t "exam" %}</strong><small>{{ site.exam_info|truncatechars:70 }}</small></div>{% endif %}
+  </div>
+</section>
+
+{% if steps %}
+<section class="section section-tint">
+  <div class="wrap">
+    <h2>{% t "how_to_apply" %}</h2>
+    <ol class="steps">
+      {% for s in steps %}
+        <li class="step"><span class="step-n">{{ forloop.counter|stringformat:"02d" }}</span><h3>{{ s.title }}</h3>{% if s.text %}<p>{{ s.text }}</p>{% endif %}</li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
+
+<section class="section wrap two-col">
+  {% if requirements %}
+  <div class="card pad">
+    <h2>{% t "what_you_need" %}</h2>
+    <ul class="checks">{% for r in requirements %}<li>{{ r.text }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+  <div class="card pad warn">
+    <h2>🛡 {% t "safety_title" %}</h2>
+    <p>{% t "safety_text" %}</p>
+    {% if site.call_center %}<p><strong>{% t "call_center" %}: <a href="tel:{{ site.call_center }}">{{ site.call_center }}</a></strong></p>{% endif %}
+  </div>
+</section>
+
+{% if site.exam_info %}
+<section class="section-sm wrap">
+  <div class="card pad">
+    <h2>{% t "entrance_exam" %}</h2>
+    <div class="prose">{{ site.exam_info|linebreaks }}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if dates %}
+<section class="section wrap">
+  <h2>{% t "important_dates" %}</h2>
+  <ol class="timeline">
+    {% for d in dates %}
+      <li><time datetime="{{ d.date|date:'Y-m-d' }}">{{ d.date|date:"d.m.Y" }}</time><span>{{ d.label }}</span></li>
+    {% endfor %}
+  </ol>
+  <p class="muted small">{% t "dates_note" %}</p>
+</section>
+{% endif %}
+
+{% if faqs %}
+<section class="section section-tint">
+  <div class="wrap narrow">
+    <h2>{% t "faq" %}</h2>
+    <div class="faq">
+      {% for f in faqs %}
+        <details{% if forloop.first %} open{% endif %}><summary>{{ f.question }}</summary><div class="prose">{{ f.answer|linebreaks }}</div></details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="cta">
+  <div class="wrap cta-in">
+    <div><h2>{% t "cta_title" %}</h2><p>{% t "questions_contact" %}</p></div>
+    <div class="cta-btns">
+      <a class="btn btn-light" href="{{ site.portal_url }}" target="_blank" rel="noopener">{% t "go_portal" %} ↗</a>
+      <a class="btn btn-outline-light" href="{% url 'school:contact' %}">{% t "contact" %}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

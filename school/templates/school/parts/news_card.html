@@ -1,0 +1,10 @@
+{% load school_tags %}<article class="card news-card">
+  <a href="{{ post.get_absolute_url }}" class="card-media{% if not post.image %} ph ph-{{ post.category }}{% endif %}">
+    {% if post.image %}<img src="{{ post.image.url }}" alt="" loading="lazy">{% else %}<span aria-hidden="true">{% if post.category == "achievement" %}🏆{% elif post.category == "announcement" %}📢{% else %}📰{% endif %}</span>{% endif %}
+  </a>
+  <div class="card-body">
+    <div class="meta"><span class="chip chip-{{ post.category }}">{% if post.category == "achievement" %}{% t "cat_achievement" %}{% elif post.category == "announcement" %}{% t "cat_announcement" %}{% else %}{% t "cat_news" %}{% endif %}</span> <time datetime="{{ post.date|date:'Y-m-d' }}">{{ post.date|nicedate }}</time></div>
+    <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+    {% if post.summary %}<p>{{ post.summary|truncatechars:150 }}</p>{% endif %}
+  </div>
+</article>

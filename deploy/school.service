@@ -1,0 +1,15 @@
+[Unit]
+Description=Izboskan IMA school website
+After=network.target
+
+[Service]
+User=school
+Group=school
+WorkingDirectory=/opt/school/app
+EnvironmentFile=/opt/school/app/.env
+ExecStart=/opt/school/app/.venv/bin/gunicorn config.wsgi:application --bind 127.0.0.1:8010 --workers 2 --timeout 60
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

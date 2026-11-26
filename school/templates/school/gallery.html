@@ -1,0 +1,15 @@
+{% extends "school/base.html" %}{% load school_tags %}
+{% block title %}{% t "gallery" %} — {{ site.short_name }}{% endblock %}
+{% block content %}
+{% t "gallery" as heading %}{% include "school/parts/page_head.html" with heading=heading %}
+<section class="wrap section-sm">
+  {% if albums %}<div class="grid grid-3">
+    {% for a in albums %}
+      <a class="album-tile tall{% if not a.cover_image %} ph{% endif %}" href="{{ a.get_absolute_url }}">
+        {% if a.cover_image %}<img src="{{ a.cover_image.url }}" alt="" loading="lazy">{% else %}<span aria-hidden="true">📷</span>{% endif %}
+        <span class="album-title">{{ a.title }}<small>{{ a.date|nicedate }} · {{ a.photos.all|length }} {% t "photos" %}</small></span>
+      </a>
+    {% endfor %}
+  </div>{% else %}<p class="empty">{% t "nothing_yet" %}</p>{% endif %}
+</section>
+{% endblock %}

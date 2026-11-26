@@ -1,0 +1,126 @@
+{% extends "school/base.html" %}{% load school_tags %}
+{% block content %}
+<section class="hero{% if site.hero_image %} hero-img{% endif %}"{% if site.hero_image %} style="--hero:url('{{ site.hero_image.url }}')"{% endif %}>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <span class="badge {% if site.admissions_open %}badge-open{% else %}badge-closed{% endif %}">
+        <span class="dot"></span>{{ site.admissions_year }} · {% if site.admissions_open %}{% t "adm_open" %}{% else %}{% t "adm_closed" %}{% endif %}
+      </span>
+      <h1>{{ site.hero_title|default:site.school_name }}</h1>
+      {% if site.hero_text %}<p class="lead">{{ site.hero_text }}</p>{% endif %}
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="{% url 'school:admissions' %}">{% t "apply" %}</a>
+        <a class="btn btn-ghost" href="{% url 'school:programs' %}">{% t "programs" %}</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="orb orb-1">∑</div><div class="orb orb-2">π</div><div class="orb orb-3">{ }</div><div class="orb orb-4">√x</div>
+    </div>
+  </div>
+</section>
+
+<section class="stats wrap" aria-label="{% t 'about' %}">
+  <div class="stat"><strong data-count="{{ site.stat_students }}">{{ site.stat_students }}</strong><span>{% t "students" %}</span></div>
+  <div class="stat"><strong data-count="{{ site.stat_teachers }}">{{ site.stat_teachers }}</strong><span>{% t "teachers_n" %}</span></div>
+  <div class="stat"><strong data-count="{{ site.stat_classes }}">{{ site.stat_classes }}</strong><span>{% t "classes" %}</span></div>
+  <div class="stat"><strong data-count="{{ site.stat_awards }}">{{ site.stat_awards }}</strong><span>{% t "awards" %}</span></div>
+</section>
+
+{% if site.about_short %}
+<section class="section wrap about-split">
+  <div>
+    <p class="eyebrow">{% t "about" %}</p>
+    <h2>{{ site.school_name }}</h2>
+    <div class="prose">{{ site.about_short|linebreaks }}</div>
+    {% with menu_pages.about|first as first_about %}
+      {% if first_about %}<a class="link-arrow" href="{{ first_about.get_absolute_url }}">{% t "more" %} →</a>{% endif %}
+    {% endwith %}
+  </div>
+  {% if leaders %}
+  <div class="leaders-mini">
+    {% for person in leaders %}
+      <div class="leader-mini">
+        <div class="avatar{% if not person.photo %} ph{% endif %}">{% if person.photo %}<img src="{{ person.photo.url }}" alt="" loading="lazy">{% else %}{{ person.initials }}{% endif %}</div>
+        <div><strong>{{ person.name }}</strong><span>{{ person.role }}</span></div>
+      </div>
+    {% endfor %}
+    <a class="link-arrow" href="{% url 'school:leadership' %}">{% t "leadership" %} →</a>
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if programs %}
+<section class="section section-tint">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="eyebrow">{% t "education" %}</p><h2>{% t "programs" %}</h2></div>
+      <a class="link-arrow" href="{% url 'school:programs' %}">{% t "all" %} →</a>
+    </div>
+    <div class="grid grid-3">
+      {% for p in programs %}
+        <a class="card program" href="{{ p.get_absolute_url }}">
+          <span class="program-icon" aria-hidden="true">{{ p.icon }}</span>
+          <h3>{{ p.title }}</h3>
+          {% if p.summary %}<p>{{ p.summary }}</p>{% endif %}
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if news %}
+<section class="section wrap">
+  <div class="section-head">
+    <div><p class="eyebrow">{% t "news" %}</p><h2>{% t "latest_news" %}</h2></div>
+    <a class="link-arrow" href="{% url 'school:news' %}">{% t "all" %} →</a>
+  </div>
+  <div class="grid grid-3">
+    {% for post in news %}{% include "school/parts/news_card.html" %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if events %}
+<section class="section section-tint">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="eyebrow">{% t "life" %}</p><h2>{% t "upcoming_events" %}</h2></div>
+      <a class="link-arrow" href="{% url 'school:events' %}">{% t "all" %} →</a>
+    </div>
+    <div class="events">{% for event in events %}{% include "school/parts/event_item.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if albums %}
+<section class="section wrap">
+  <div class="section-head">
+    <div><p class="eyebrow">{% t "life" %}</p><h2>{% t "gallery" %}</h2></div>
+    <a class="link-arrow" href="{% url 'school:gallery' %}">{% t "all" %} →</a>
+  </div>
+  <div class="grid grid-4">
+    {% for a in albums %}
+      <a class="album-tile{% if not a.cover_image %} ph{% endif %}" href="{{ a.get_absolute_url }}">
+        {% if a.cover_image %}<img src="{{ a.cover_image.url }}" alt="" loading="lazy">{% else %}<span aria-hidden="true">📷</span>{% endif %}
+        <span class="album-title">{{ a.title }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="cta">
+  <div class="wrap cta-in">
+    <div>
+      <h2>{% t "cta_title" %}</h2>
+      <p>{% t "cta_text" %}</p>
+    </div>
+    <div class="cta-btns">
+      <a class="btn btn-light" href="{% url 'school:admissions' %}">{% t "admissions_info" %}</a>
+      <a class="btn btn-outline-light" href="{% url 'school:contact' %}">{% t "contact" %}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

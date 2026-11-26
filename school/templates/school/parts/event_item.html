@@ -1,0 +1,8 @@
+{% load school_tags %}<article class="event">
+  <div class="event-date"><strong>{{ event.starts_at|date:"d" }}</strong><span>{{ event.starts_at|date:"m.Y" }}</span></div>
+  <div class="event-body">
+    <h3>{{ event.title }}</h3>
+    <p class="meta">🕒 {{ event.starts_at|date:"H:i" }}{% if event.location %} · 📍 {{ event.location }}{% endif %}</p>
+    {% if event.description %}<p>{{ event.description|truncatechars:220 }}</p>{% endif %}
+  </div>
+</article>

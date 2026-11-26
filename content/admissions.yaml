@@ -1,0 +1,88 @@
+open: false
+year: 2027/2028
+grade: {uz: 5-sinf, ru: 5 класс, en: Grade 5}
+portal_url: https://ariza.piima.uz
+call_center: "1206"
+intro:
+  uz: 5-sinfga qabul tanlov asosida. Arizalar faqat onlayn qabul qilinadi, so‘ng kirish imtihoni o‘tkaziladi.
+  ru: Приём в 5 класс — на конкурсной основе. Заявки принимаются только онлайн, затем проходит вступительный экзамен.
+  en: Admission to grade 5 is competitive. Applications are online only, followed by an entrance exam.
+exam_short:
+  uz: Matematika va ingliz tili, test
+  ru: Математика и английский, тест
+  en: Maths and English, a test
+exam_info:
+  uz: |
+    Imtihon test shaklida, bir bosqichda o‘tkaziladi: matematika va ingliz tili.
+
+    Imtihon sanasi, vaqti va joyi SMS orqali yuboriladi va shaxsiy kabinetdagi ruxsatnomada ko‘rsatiladi.
+
+    Natijalar imtihondan keyin 20 kun ichida e’lon qilinadi. Rozi bo‘lmasangiz, 3 ish kuni ichida apellyatsiya komissiyasiga murojaat qilishingiz mumkin.
+  ru: |
+    Экзамен проходит в один этап в форме теста: математика и английский язык.
+
+    Дата, время и место экзамена приходят по SMS и указаны в пропуске в личном кабинете.
+
+    Результаты объявляются в течение 20 дней после экзамена. При несогласии можно подать апелляцию в течение 3 рабочих дней.
+  en: |
+    The exam is a single-stage test in mathematics and English.
+
+    The date, time and place are sent by SMS and shown on the exam pass in your personal cabinet.
+
+    Results are announced within 20 days of the exam. If you disagree, you can appeal within 3 working days.
+steps:
+  - title: {uz: Ro‘yxatdan o‘ting, ru: Зарегистрируйтесь, en: Register}
+    text:
+      uz: ariza.piima.uz saytiga kiring va JSHSHIR (14 xonali) orqali shaxsingizni tasdiqlang.
+      ru: Откройте ariza.piima.uz и подтвердите личность по ПИНФЛ (14 цифр).
+      en: Open ariza.piima.uz and confirm your identity with your PINFL (14 digits).
+  - title: {uz: Farzandingizni qo‘shing, ru: Добавьте ребёнка, en: Add your child}
+    text:
+      uz: Farzandingizni JSHSHIR yoki tug‘ilganlik guvohnomasi orqali qo‘shing.
+      ru: Добавьте ребёнка по ПИНФЛ или свидетельству о рождении.
+      en: Add your child with their PINFL or birth certificate.
+  - title: {uz: Maktabni tanlang, ru: Выберите школу, en: Choose the school}
+    text:
+      uz: Ro‘yxatdan Izboskan tumani ixtisoslashtirilgan maktabini tanlang.
+      ru: Выберите в списке специализированную школу Избасканского района.
+      en: Choose the Izboskan district specialized school from the list.
+  - title: {uz: Arizani yuboring, ru: Отправьте заявку, en: Submit}
+    text:
+      uz: Hujjatlarni yuklang, tekshiring va yuboring. Holatini shaxsiy kabinetda kuzatasiz.
+      ru: Загрузите документы, проверьте и отправьте. Статус виден в личном кабинете.
+      en: Upload the documents, check and submit. Track the status in your personal cabinet.
+requirements:
+  - {uz: Ota-ona yoki vasiyning JSHSHIR va telefon raqami, ru: ПИНФЛ и телефон родителя или опекуна, en: Parent or guardian’s PINFL and phone number}
+  - {uz: Bolaning tug‘ilganlik guvohnomasi yoki JSHSHIR, ru: Свидетельство о рождении или ПИНФЛ ребёнка, en: Child’s birth certificate or PINFL}
+  - {uz: Oxirgi 2 oyda tushgan rasm, ru: Фото, сделанное в последние 2 месяца, en: A photo taken within the last 2 months}
+  - {uz: O‘quvchining tabeli, ru: Табель ученика, en: The pupil’s report card}
+dates:
+  - date: 2027-05-15
+    label: {uz: Ro‘yxatdan o‘tish boshlanadi, ru: Начало регистрации, en: Registration opens}
+  - date: 2027-06-04
+    label: {uz: Ro‘yxatdan o‘tish tugaydi, ru: Конец регистрации, en: Registration closes}
+  - date: 2027-07-04
+    label: {uz: Kirish imtihoni, ru: Вступительный экзамен, en: Entrance exam}
+  - date: 2027-08-19
+    label: {uz: Natijalar e’lon qilinadi, ru: Объявление результатов, en: Results announced}
+faq:
+  - q: {uz: "O‘qish pullikmi?", ru: "Обучение платное?", en: "Is tuition paid?"}
+    a:
+      uz: Yo‘q. Ta’lim mutlaqo bepul. Kunduzgi o‘quvchilar kuniga 2 mahal, yotoqxonadagilar 4 mahal bepul ovqatlanadi.
+      ru: Нет. Обучение полностью бесплатное. Приходящие ученики получают 2-разовое, проживающие в общежитии — 4-разовое бесплатное питание.
+      en: No. Tuition is completely free. Day pupils get 2 free meals a day, dormitory pupils get 4.
+  - q: {uz: "Qaysi sinflarga qabul qilinadi?", ru: "В какие классы принимают?", en: "Which grades do you admit?"}
+    a:
+      uz: Asosan 5-sinfga. Yuqori sinflarda bo‘sh o‘rin bo‘lsa, alohida imtihon e’lon qilinadi.
+      ru: В основном в 5 класс. При наличии мест в старших классах объявляется отдельный экзамен.
+      en: Mainly grade 5. If places open in higher grades, a separate exam is announced.
+  - q: {uz: "Yotoqxona bormi?", ru: "Есть ли общежитие?", en: "Is there a dormitory?"}
+    a:
+      uz: Ha, uzoq hududlardan kelgan o‘quvchilar uchun yotoqxona mavjud.
+      ru: Да, для учеников из отдалённых районов есть общежитие.
+      en: Yes, there is a dormitory for pupils from distant areas.
+  - q: {uz: "Imtihon qaysi fanlardan?", ru: "По каким предметам экзамен?", en: "What subjects are in the exam?"}
+    a:
+      uz: Matematika va ingliz tili, test shaklida.
+      ru: Математика и английский язык, в форме теста.
+      en: Mathematics and English, as a test.

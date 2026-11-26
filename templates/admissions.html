@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}{{ t("admissions") }} — {{ tx(site.short_name) }}{% endblock %}
+{% block content %}
+{% with heading=t("admissions"), lead=tx(adm.intro) %}{% include "parts/page_head.html" %}{% endwith %}
+
+<section class="wrap section-sm">
+  <div class="status {{ 'status-open' if adm.open else 'status-closed' }}">
+    <div>
+      <p class="status-label"><span class="dot"></span>{{ adm.year }} {{ t("adm_for_year") }} · <strong>{{ t("adm_open") if adm.open else t("adm_closed") }}</strong></p>
+      <h2>{{ t("adm_only_portal") }}</h2>
+      <p class="muted">{{ adm.portal_url.replace("https://", "").rstrip("/") }}</p>
+    </div>
+    <a class="btn btn-primary" href="{{ adm.portal_url }}" target="_blank" rel="noopener">{{ t("go_portal") }} ↗</a>
+  </div>
+
+  <div class="facts">
+    {% if adm.grade %}<div class="fact"><span>🎓</span><strong>{{ tx(adm.grade) }}</strong><small>{{ t("grade") }}</small></div>{% endif %}
+    <div class="fact"><span>💸</span><strong>{{ t("free") }}</strong><small>{{ t("free_text") }}</small></div>
+    <div class="fact"><span>💻</span><strong>{{ t("online") }}</strong><small>{{ t("online_text") }}</small></div>
+    {% if adm.exam_short %}<div class="fact"><span>📝</span><strong>{{ t("exam") }}</strong><small>{{ tx(adm.exam_short) }}</small></div>{% endif %}
+  </div>
+</section>
+
+{% if adm.steps %}
+<section class="section section-tint">
+  <div class="wrap">
+    <h2>{{ t("how_to_apply") }}</h2>
+    <ol class="steps">
+      {% for s in adm.steps %}
+        <li class="step"><span class="step-n">{{ "%02d" % loop.index }}</span><h3>{{ tx(s.title) }}</h3>{% if s.text %}<p>{{ tx(s.text) }}</p>{% endif %}</li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
+
+<section class="section wrap two-col">
+  {% if adm.requirements %}
+  <div class="card pad">
+    <h2>{{ t("what_you_need") }}</h2>
+    <ul class="checks">{% for r in adm.requirements %}<li>{{ tx(r) }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+  <div class="card pad warn">
+    <h2>🛡 {{ t("safety_title") }}</h2>
+    <p>{{ t("safety_text") }}</p>
+    {% if adm.call_center %}<p><strong>{{ t("call_center") }}: <a href="tel:{{ adm.call_center }}">{{ adm.call_center }}</a></strong></p>{% endif %}
+  </div>
+</section>
+
+{% if adm.exam_info %}
+<section class="section-sm wrap">
+  <div class="card pad">
+    <h2>{{ t("entrance_exam") }}</h2>
+    <div class="prose">{{ tx(adm.exam_info)|linebreaks }}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if adm.dates %}
+<section class="section wrap">
+  <h2>{{ t("important_dates") }}</h2>
+  <ol class="timeline">
+    {% for d in adm.dates %}
+      <li><time datetime="{{ d.date }}">{{ d.date|dmy }}</time><span>{{ tx(d.label) }}</span></li>
+    {% endfor %}
+  </ol>
+  <p class="muted small">{{ t("dates_note") }}</p>
+</section>
+{% endif %}
+
+{% if adm.faq %}
+<section class="section section-tint">
+  <div class="wrap narrow">
+    <h2>{{ t("faq") }}</h2>
+    <div class="faq">
+      {% for f in adm.faq %}
+        <details{{ ' open' if loop.first }}><summary>{{ tx(f.q) }}</summary><div class="prose">{{ tx(f.a)|linebreaks }}</div></details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="cta">
+  <div class="wrap cta-in">
+    <div><h2>{{ t("cta_title") }}</h2><p>{{ t("questions_contact") }}</p></div>
+    <div class="cta-btns">
+      <a class="btn btn-light" href="{{ adm.portal_url }}" target="_blank" rel="noopener">{{ t("go_portal") }} ↗</a>
+      <a class="btn btn-outline-light" href="{{ url('contact') }}">{{ t("contact") }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

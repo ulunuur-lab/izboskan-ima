@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ tx(site.school_name) }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ tx(site.tagline) or tx(site.school_name) }}{% endblock %}">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:type" content="website">
+  {% for l in lang_links %}
+  <link rel="alternate" hreflang="{{ l.code }}" href="{{ l.url }}">
+  {% endfor %}
+  {% if site.logo %}<link rel="icon" href="{{ asset(site.logo) }}">{% endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ base }}static/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">{{ t("home") }}</a>
+
+{% if pinned %}
+<a class="announce" href="{{ url('news_detail', pinned.slug) }}">
+  <span class="announce-tag">{{ t("cat_announcement") }}</span>
+  <span class="announce-text">{{ tx(pinned.title) }}</span>
+  <span aria-hidden="true">→</span>
+</a>
+{% endif %}
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <div class="topbar-contacts">
+      {% if site.contact.phone %}<a href="tel:{{ site.contact.phone|tel }}">📞 {{ site.contact.phone }}</a>{% endif %}
+      {% if site.contact.email %}<a href="mailto:{{ site.contact.email }}" class="hide-sm">✉️ {{ site.contact.email }}</a>{% endif %}
+    </div>
+    <div class="topbar-social">
+      {% if site.social.telegram %}<a href="{{ site.social.telegram }}" target="_blank" rel="noopener">Telegram</a>{% endif %}
+      {% if site.social.instagram %}<a href="{{ site.social.instagram }}" target="_blank" rel="noopener">Instagram</a>{% endif %}
+      {% if site.social.youtube %}<a href="{{ site.social.youtube }}" target="_blank" rel="noopener" class="hide-sm">YouTube</a>{% endif %}
+    </div>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="wrap header-in">
+    <a class="brand" href="{{ url('home') }}">
+      {% if site.logo %}<img src="{{ asset(site.logo) }}" alt="" class="brand-logo">
+      {% else %}<span class="brand-mark" aria-hidden="true">IMA</span>{% endif %}
+      <span class="brand-text">
+        <strong>{{ tx(site.short_name) }}</strong>
+        <small>{{ (tx(site.tagline) or tx(site.school_name))|truncatechars(48) }}</small>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="{{ t('menu') }}">
+      {% for key, items in menu.items() %}
+        <div class="nav-group">
+          <button class="nav-link nav-toggle" type="button" aria-expanded="false">{{ t(key) }} <span class="chev">▾</span></button>
+          <div class="nav-drop">
+            {% if key == "about" %}
+              <a href="{{ url('leadership') }}">{{ t("leadership") }}</a>
+            {% elif key == "education" %}
+              <a href="{{ url('programs') }}">{{ t("programs") }}</a>
+              <a href="{{ url('teachers') }}">{{ t("teachers") }}</a>
+              <a href="{{ url('documents') }}">{{ t("documents") }}</a>
+            {% else %}
+              <a href="{{ url('events') }}">{{ t("events") }}</a>
+              <a href="{{ url('gallery') }}">{{ t("gallery") }}</a>
+            {% endif %}
+            {% for p in items %}<a href="{{ url('page', p.slug) }}">{{ tx(p.title) }}</a>{% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+      <a class="nav-link" href="{{ url('admissions') }}">{{ t("admissions") }}</a>
+      <a class="nav-link" href="{{ url('news') }}">{{ t("news") }}</a>
+      <a class="nav-link" href="{{ url('contact') }}">{{ t("contact") }}</a>
+      <div class="nav-langs-mobile">
+        {% for l in lang_links %}<a href="{{ l.url }}" class="{{ 'on' if l.active }}" lang="{{ l.code }}">{{ l.name }}</a>{% endfor %}
+      </div>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang">
+        <button class="lang-btn nav-toggle" type="button" aria-expanded="false" aria-label="{{ t('language') }}">{{ lang|upper }} <span class="chev">▾</span></button>
+        <div class="nav-drop nav-drop-right">
+          {% for l in lang_links %}<a href="{{ l.url }}" class="{{ 'on' if l.active }}" lang="{{ l.code }}">{{ l.name }}</a>{% endfor %}
+        </div>
+      </div>
+      <a class="btn btn-primary btn-sm hide-sm" href="{{ url('admissions') }}">{{ t("apply") }}</a>
+      <button class="burger" id="burger" type="button" aria-label="{{ t('menu') }}" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="brand brand-light">
+        {% if site.logo %}<img src="{{ asset(site.logo) }}" alt="" class="brand-logo">{% else %}<span class="brand-mark">IMA</span>{% endif %}
+        <span class="brand-text"><strong>{{ tx(site.short_name) }}</strong><small>{{ tx(site.school_name) }}</small></span>
+      </div>
+      {% if site.footer_text %}<p class="footer-note">{{ tx(site.footer_text) }}</p>{% endif %}
+      {% include "parts/social.html" %}
+    </div>
+    <div>
+      <h3>{{ t("about") }}</h3>
+      <a href="{{ url('leadership') }}">{{ t("leadership") }}</a>
+      {% for p in menu.about %}<a href="{{ url('page', p.slug) }}">{{ tx(p.title) }}</a>{% endfor %}
+      <a href="{{ url('gallery') }}">{{ t("gallery") }}</a>
+    </div>
+    <div>
+      <h3>{{ t("education") }}</h3>
+      <a href="{{ url('admissions') }}">{{ t("admissions") }}</a>
+      <a href="{{ url('programs') }}">{{ t("programs") }}</a>
+      <a href="{{ url('teachers') }}">{{ t("teachers") }}</a>
+      <a href="{{ url('news') }}">{{ t("news") }}</a>
+      <a href="{{ url('events') }}">{{ t("events") }}</a>
+    </div>
+    <div>
+      <h3>{{ t("contact") }}</h3>
+      {% if site.contact.address %}<p>📍 {{ tx(site.contact.address) }}</p>{% endif %}
+      {% if site.contact.phone %}<a href="tel:{{ site.contact.phone|tel }}">📞 {{ site.contact.phone }}</a>{% endif %}
+      {% if site.contact.email %}<a href="mailto:{{ site.contact.email }}">✉️ {{ site.contact.email }}</a>{% endif %}
+      {% if site.contact.map_lat %}<a href="https://www.google.com/maps/dir/?api=1&destination={{ site.contact.map_lat }},{{ site.contact.map_lng }}" target="_blank" rel="noopener">🧭 {{ t("directions") }}</a>{% endif %}
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© {{ year }} {{ tx(site.school_name) }}. {{ t("rights") }}</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="{{ t('back_to_top') }}">↑</button>
+<script src="{{ base }}static/js/site.js" defer></script>
+</body>
+</html>

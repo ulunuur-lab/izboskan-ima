@@ -1,0 +1,10 @@
+# Upcoming / past is decided when the site is built (it rebuilds every night).
+- starts: 2026-12-03 10:00
+  title: {uz: Ochiq eshiklar kuni, ru: День открытых дверей, en: Open day}
+  location: {uz: Maktab binosi, ru: Здание школы, en: School building}
+- starts: 2026-12-17 10:00
+  title: {uz: Matematika olimpiadasi (maktab bosqichi), ru: Олимпиада по математике (школьный этап), en: Mathematics olympiad (school stage)}
+  location: {uz: Faollar zali, ru: Актовый зал, en: Assembly hall}
+- starts: 2026-09-02 09:00
+  title: {uz: Bilimlar kuni, ru: День знаний, en: Knowledge Day}
+  location: {uz: Maktab hovlisi, ru: Школьный двор, en: School yard}

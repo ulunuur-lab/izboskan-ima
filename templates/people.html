@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ t(title_key) }} — {{ tx(site.short_name) }}{% endblock %}
+{% block content %}
+{% with heading=t(title_key) %}{% include "parts/page_head.html" %}{% endwith %}
+<section class="wrap section-sm">
+  {% if people %}<div class="grid {{ 'grid-3' if kind == 'leader' else 'grid-4' }}">
+    {% for person in people %}{% include "parts/person_card.html" %}{% endfor %}
+  </div>{% else %}<p class="empty">{{ t("nothing_yet") }}</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ t("contact") }} — {{ tx(site.short_name) }}{% endblock %}
+{% block content %}
+{% set c = site.contact %}
+{% with heading=t("contact_us") %}{% include "parts/page_head.html" %}{% endwith %}
+<section class="wrap section-sm two-col">
+  <div class="contact-info">
+    {% if c.address %}<div class="card pad info"><span>📍</span><div><small>{{ t("address") }}</small><strong>{{ tx(c.address) }}</strong></div></div>{% endif %}
+    {% if c.phone %}<div class="card pad info"><span>📞</span><div><small>{{ t("phone") }}</small><a href="tel:{{ c.phone|tel }}"><strong>{{ c.phone }}</strong></a>{% if c.phone2 %}<a href="tel:{{ c.phone2|tel }}">{{ c.phone2 }}</a>{% endif %}</div></div>{% endif %}
+    {% if c.email %}<div class="card pad info"><span>✉️</span><div><small>{{ t("email") }}</small><a href="mailto:{{ c.email }}"><strong>{{ c.email }}</strong></a></div></div>{% endif %}
+    {% if c.work_hours %}<div class="card pad info"><span>🕒</span><div><small>{{ t("work_hours") }}</small><strong>{{ tx(c.work_hours) }}</strong></div></div>{% endif %}
+  </div>
+  <div class="card pad write-us">
+    <h2>{{ t("write_us") }}</h2>
+    <p class="muted">{{ t("write_us_text") }}</p>
+    <div class="cta-btns">
+      {% if site.social.telegram %}<a class="btn btn-primary" href="{{ site.social.telegram }}" target="_blank" rel="noopener">✈️ {{ t("write_telegram") }}</a>{% endif %}
+      {% if c.phone %}<a class="btn btn-ghost" href="tel:{{ c.phone|tel }}">📞 {{ t("call") }}</a>{% endif %}
+    </div>
+    <h3 class="mt-sm">{{ t("follow_us") }}</h3>
+    {% with dark=True %}{% include "parts/social.html" %}{% endwith %}
+  </div>
+</section>
+{% if c.map_lat and c.map_lng %}
+{% set d = 0.006 %}
+<section class="wrap section-sm">
+  <div class="map">
+    <iframe title="{{ t('address') }}" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox={{ '%.5f'|format(c.map_lng - d) }}%2C{{ '%.5f'|format(c.map_lat - d/2) }}%2C{{ '%.5f'|format(c.map_lng + d) }}%2C{{ '%.5f'|format(c.map_lat + d/2) }}&layer=mapnik&marker={{ c.map_lat }}%2C{{ c.map_lng }}"></iframe>
+  </div>
+  <p><a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination={{ c.map_lat }},{{ c.map_lng }}" target="_blank" rel="noopener">🧭 {{ t("directions") }}</a></p>
+</section>
+{% endif %}
+{% endblock %}

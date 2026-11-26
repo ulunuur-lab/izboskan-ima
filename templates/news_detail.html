@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ tx(post.title) }} — {{ tx(site.short_name) }}{% endblock %}
+{% block description %}{{ tx(post.summary) or tx(post.title) }}{% endblock %}
+{% block content %}
+{% set cat = post.category or "news" %}
+<article class="wrap narrow article">
+  <p class="crumb"><a href="{{ url('news') }}">← {{ t("news") }}</a></p>
+  <div class="meta"><span class="chip chip-{{ cat }}">{{ t("cat_" ~ cat) }}</span> <time datetime="{{ post.date }}">{{ nicedate(post.date) }}</time></div>
+  <h1>{{ tx(post.title) }}</h1>
+  {% if post.summary %}<p class="lead">{{ tx(post.summary) }}</p>{% endif %}
+  {% if post.image %}<img class="article-img" src="{{ asset(post.image) }}" alt="">{% endif %}
+  <div class="prose">{{ tx(post.body)|linebreaks }}</div>
+</article>
+{% if more %}
+<section class="section wrap">
+  <h2>{{ t("latest_news") }}</h2>
+  <div class="grid grid-3">{% for post in more %}{% include "parts/news_card.html" %}{% endfor %}</div>
+</section>
+{% endif %}
+{% endblock %}

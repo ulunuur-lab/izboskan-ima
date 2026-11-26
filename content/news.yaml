@@ -1,0 +1,23 @@
+# Newest first is automatic (sorted by date). category: news / achievement / announcement.
+# pinned: true shows the post as the yellow bar at the top of every page.
+- slug: birinchi-chorak-natijalari
+  date: 2026-11-26
+  category: announcement
+  pinned: true
+  title: {uz: Birinchi chorak natijalari e’lon qilindi, ru: Объявлены итоги первой четверти, en: First-quarter results announced}
+  summary: {uz: Natijalar bilan sinf rahbarlari orqali tanishishingiz mumkin., ru: С результатами можно ознакомиться у классных руководителей., en: Ask your child’s class teacher for the results.}
+- slug: viloyat-olimpiadasi-golibi
+  date: 2026-11-21
+  category: achievement
+  title: {uz: O‘quvchimiz viloyat olimpiadasida 1-o‘rinni egalladi, ru: Наш ученик занял 1 место на областной олимпиаде, en: Our pupil won 1st place at the regional olympiad}
+  summary: {uz: Matematika fanidan viloyat bosqichida g‘oliblikni qo‘lga kiritdi., ru: Победа в областном этапе олимпиады по математике., en: Winner of the regional stage of the mathematics olympiad.}
+- slug: robototexnika-laboratoriyasi
+  date: 2026-11-14
+  category: news
+  title: {uz: Yangi robototexnika laboratoriyasi ochildi, ru: Открылась новая лаборатория робототехники, en: A new robotics lab has opened}
+  summary: {uz: Laboratoriya zamonaviy jihozlar bilan ta’minlangan., ru: Лаборатория оснащена современным оборудованием., en: The lab has modern equipment.}
+- slug: ota-onalar-yigilishi
+  date: 2026-11-06
+  category: news
+  title: {uz: Ota-onalar yig‘ilishi bo‘lib o‘tdi, ru: Прошло родительское собрание, en: Parent meeting held}
+  summary: {uz: Yig‘ilishda o‘quv yili rejalari muhokama qilindi., ru: На собрании обсудили планы на учебный год., en: Plans for the school year were discussed.}

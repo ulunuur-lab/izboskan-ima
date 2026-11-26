@@ -1,0 +1,8 @@
+<article class="event">
+  <div class="event-date"><strong>{{ event.starts.strftime("%d") }}</strong><span>{{ event.starts.strftime("%m.%Y") }}</span></div>
+  <div class="event-body">
+    <h3>{{ tx(event.title) }}</h3>
+    <p class="meta">🕒 {{ event.starts.strftime("%H:%M") }}{% if event.location %} · 📍 {{ tx(event.location) }}{% endif %}</p>
+    {% if event.description %}<p>{{ tx(event.description)|truncatechars(220) }}</p>{% endif %}
+  </div>
+</article>

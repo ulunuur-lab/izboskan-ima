@@ -1,0 +1,24 @@
+- slug: matematika
+  icon: "∑"
+  title: {uz: Matematika, ru: Математика, en: Mathematics}
+  summary: {uz: Chuqurlashtirilgan matematika va olimpiadaga tayyorgarlik, ru: Углублённая математика и подготовка к олимпиадам, en: Advanced mathematics and olympiad preparation}
+- slug: dasturlash
+  icon: "💻"
+  title: {uz: Dasturlash, ru: Программирование, en: Programming}
+  summary: {uz: "Python, algoritmlar va veb-dasturlash asoslari", ru: "Python, алгоритмы и основы веб-разработки", en: "Python, algorithms and web development basics"}
+- slug: robototexnika
+  icon: "🤖"
+  title: {uz: Robototexnika, ru: Робототехника, en: Robotics}
+  summary: {uz: Arduino va sensorlar bilan amaliy loyihalar, ru: Практические проекты с Arduino и датчиками, en: Hands-on projects with Arduino and sensors}
+- slug: ingliz-tili
+  icon: "🌍"
+  title: {uz: Ingliz tili, ru: Английский язык, en: English}
+  summary: {uz: IELTS darajasiga tayyorlov, ru: Подготовка к уровню IELTS, en: Preparation for IELTS level}
+- slug: fizika
+  icon: "⚛️"
+  title: {uz: Fizika, ru: Физика, en: Physics}
+  summary: {uz: Laboratoriya tajribalari bilan, ru: С лабораторными опытами, en: With laboratory experiments}
+- slug: kimyo-biologiya
+  icon: "🧪"
+  title: {uz: Kimyo va biologiya, ru: Химия и биология, en: Chemistry & biology}
+  summary: {uz: Tabiiy fanlarni amaliy o‘rganish, ru: Практическое изучение естественных наук, en: Practical natural sciences}

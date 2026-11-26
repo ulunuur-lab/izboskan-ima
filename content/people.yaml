@@ -1,0 +1,27 @@
+# kind: leader (Rahbariyat page) or teacher (O‘qituvchilar page). photo: assets/people/xxx.jpg
+- kind: leader
+  name: {uz: Ism Familiya, ru: Имя Фамилия, en: Name Surname}
+  role: {uz: Direktor, ru: Директор, en: Principal}
+  reception: {uz: "Dushanba, 10:00–12:00", ru: "Понедельник, 10:00–12:00", en: "Monday, 10:00–12:00"}
+- kind: leader
+  name: {uz: Ism Familiya, ru: Имя Фамилия, en: Name Surname}
+  role: {uz: Direktorning o‘quv ishlari bo‘yicha o‘rinbosari, ru: Заместитель директора по учебной работе, en: Deputy principal for academics}
+- kind: leader
+  name: {uz: Ism Familiya, ru: Имя Фамилия, en: Name Surname}
+  role: {uz: Direktorning ma’naviy-ma’rifiy ishlar bo‘yicha o‘rinbosari, ru: Заместитель директора по воспитательной работе, en: Deputy principal for student affairs}
+- kind: teacher
+  name: {uz: Ism Familiya, ru: Имя Фамилия, en: Name Surname}
+  role: {uz: O‘qituvchi, ru: Учитель, en: Teacher}
+  subject: {uz: Matematika, ru: Математика, en: Mathematics}
+- kind: teacher
+  name: {uz: Ism Familiya, ru: Имя Фамилия, en: Name Surname}
+  role: {uz: O‘qituvchi, ru: Учитель, en: Teacher}
+  subject: {uz: Informatika, ru: Информатика, en: Computer science}
+- kind: teacher
+  name: {uz: Ism Familiya, ru: Имя Фамилия, en: Name Surname}
+  role: {uz: O‘qituvchi, ru: Учитель, en: Teacher}
+  subject: {uz: Ingliz tili, ru: Английский язык, en: English}
+- kind: teacher
+  name: {uz: Ism Familiya, ru: Имя Фамилия, en: Name Surname}
+  role: {uz: O‘qituvchi, ru: Учитель, en: Teacher}
+  subject: {uz: Fizika, ru: Физика, en: Physics}

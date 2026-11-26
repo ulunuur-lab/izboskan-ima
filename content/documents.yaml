@@ -1,0 +1,4 @@
+# Files to download. Put the file in assets/documents/ and list it here, e.g.
+# - file: assets/documents/nizom.pdf
+#   title: {uz: Maktab nizomi, ru: Устав школы, en: School charter}
+[]

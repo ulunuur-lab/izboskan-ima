@@ -1,0 +1,17 @@
+# Albums. Put photos in assets/gallery/<slug>/ and list them under photos.
+- slug: bilimlar-kuni
+  date: 2026-09-02
+  title: {uz: Bilimlar kuni, ru: День знаний, en: Knowledge Day}
+  photos: []
+- slug: robototexnika
+  date: 2026-10-10
+  title: {uz: Robototexnika to‘garagi, ru: Кружок робототехники, en: Robotics club}
+  photos: []
+- slug: sport
+  date: 2026-10-25
+  title: {uz: Sport musobaqalari, ru: Спортивные соревнования, en: Sports day}
+  photos: []
+- slug: olimpiada-goliblari
+  date: 2026-11-15
+  title: {uz: Olimpiada g‘oliblari, ru: Победители олимпиад, en: Olympiad winners}
+  photos: []

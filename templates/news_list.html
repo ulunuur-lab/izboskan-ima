@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ t("news") }} — {{ tx(site.short_name) }}{% endblock %}
+{% block content %}
+{% with heading=t("news") %}{% include "parts/page_head.html" %}{% endwith %}
+<section class="wrap section-sm">
+  {% if news %}
+    <div class="filters" data-filters>
+      <button type="button" class="chip-btn on" data-cat="">{{ t("all") }}</button>
+      {% for c in ["news", "achievement", "announcement"] %}<button type="button" class="chip-btn" data-cat="{{ c }}">{{ t("cat_" ~ c) }}</button>{% endfor %}
+    </div>
+    <div class="grid grid-3" data-filter-list>{% for post in news %}{% include "parts/news_card.html" %}{% endfor %}</div>
+  {% else %}<p class="empty">{{ t("nothing_yet") }}</p>{% endif %}
+</section>
+{% endblock %}

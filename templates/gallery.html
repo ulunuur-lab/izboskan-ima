@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ t("gallery") }} — {{ tx(site.short_name) }}{% endblock %}
+{% block content %}
+{% with heading=t("gallery") %}{% include "parts/page_head.html" %}{% endwith %}
+<section class="wrap section-sm">
+  {% if albums %}<div class="grid grid-3">
+    {% set tall = True %}{% for a in albums %}{% include "parts/album_tile.html" %}{% endfor %}
+  </div>{% else %}<p class="empty">{{ t("nothing_yet") }}</p>{% endif %}
+</section>
+{% endblock %}

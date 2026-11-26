@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ t("documents") }} — {{ tx(site.short_name) }}{% endblock %}
+{% block content %}
+{% with heading=t("documents") %}{% include "parts/page_head.html" %}{% endwith %}
+<section class="wrap narrow section-sm">
+  {% if documents %}<ul class="docs">
+    {% for d in documents %}
+      <li class="card doc"><span class="doc-ext">{{ d.file.rsplit(".", 1)[-1]|upper }}</span>
+        <div><strong>{{ tx(d.title) }}</strong>{% if d.note %}<small>{{ tx(d.note) }}</small>{% endif %}</div>
+        <a class="btn btn-ghost btn-sm" href="{{ asset(d.file) }}" download>{{ t("download") }}</a></li>
+    {% endfor %}
+  </ul>{% else %}<p class="empty">{{ t("nothing_yet") }}</p>{% endif %}
+</section>
+{% endblock %}

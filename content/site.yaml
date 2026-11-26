@@ -1,0 +1,66 @@
+# Main school details. Text with uz/ru/en is shown per language;
+# if ru or en is missing, the Uzbek text is used.
+school_name:
+  uz: Izboskan tumani ixtisoslashtirilgan maktabi
+  ru: Специализированная школа Избасканского района
+  en: Izboskan District Specialized School
+short_name:
+  uz: Izboskan IMA
+  ru: Избаскан ИМА
+  en: Izboskan IMA
+tagline:
+  uz: Aniq fanlar va IT bo‘yicha ixtisoslashtirilgan maktab
+  ru: Специализированная школа точных наук и IT
+  en: A specialized school for science and IT
+logo: ""            # e.g. assets/logo.png
+hero_image: ""      # e.g. assets/hero.jpg
+hero_title:
+  uz: Iqtidorli bolalar uchun zamonaviy ta’lim maskani
+  ru: Современная школа для одарённых детей
+  en: A modern school for talented children
+hero_text:
+  uz: Matematika, informatika va ingliz tili chuqurlashtirib o‘qitiladi. Ta’lim, yotoqxona va ovqatlanish bepul.
+  ru: Углублённое изучение математики, информатики и английского языка. Обучение, общежитие и питание бесплатны.
+  en: Advanced mathematics, computer science and English. Tuition, dormitory and meals are free.
+about_short:
+  uz: |
+    Maktabimiz Ixtisoslashtirilgan ta’lim muassasalari agentligi tizimida faoliyat yuritadi. O‘quvchilar 5-sinfdan boshlab tanlov asosida qabul qilinadi.
+
+    Bizning maqsadimiz — har bir bolaning iqtidorini ochish va uni xalqaro darajadagi bilimlar bilan ta’minlash.
+  ru: |
+    Наша школа входит в систему Агентства специализированных образовательных учреждений. Ученики принимаются с 5 класса на конкурсной основе.
+
+    Наша цель — раскрыть талант каждого ребёнка и дать ему знания международного уровня.
+  en: |
+    Our school is part of the Agency for Specialized Educational Institutions. Pupils are admitted from grade 5 on a competitive basis.
+
+    Our goal is to unlock every child’s talent and give them knowledge at an international level.
+stats:
+  students: 420
+  teachers: 38
+  classes: 18
+  awards: 25
+
+contact:
+  phone: "+998 XX XXX XX XX"
+  phone2: ""
+  email: info@example.uz
+  address:
+    uz: Andijon viloyati, Izboskan tumani
+    ru: Андижанская область, Избасканский район
+    en: Izboskan district, Andijan region
+  work_hours:
+    uz: Dushanba–Shanba, 08:00–17:00
+    ru: Понедельник–суббота, 08:00–17:00
+    en: Monday–Saturday, 08:00–17:00
+  map_lat: 40.896      # approximate; replace with the school's exact point
+  map_lng: 72.247
+social:
+  telegram: https://t.me/
+  instagram: https://instagram.com/
+  facebook: ""
+  youtube: ""
+footer_text:
+  uz: Kelajakni quradigan yosh avlod
+  ru: Молодое поколение, строящее будущее
+  en: A young generation building the future

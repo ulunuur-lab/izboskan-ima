@@ -1,0 +1,5 @@
+{% set cover = a.cover or (a.photos[0].file if a.photos else "") %}
+<a class="album-tile{{ ' tall' if tall }}{{ ' ph' if not cover }}" href="{{ url('album', a.slug) }}">
+  {% if cover %}<img src="{{ asset(cover) }}" alt="" loading="lazy">{% else %}<span aria-hidden="true">📷</span>{% endif %}
+  <span class="album-title">{{ tx(a.title) }}{% if tall %}<small>{{ nicedate(a.date) }} · {{ a.photos|length }} {{ t("photos") }}</small>{% endif %}</span>
+</a>

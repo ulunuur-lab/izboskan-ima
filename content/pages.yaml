@@ -1,0 +1,45 @@
+# Free pages. section: about / education / life decides which menu they appear in.
+- slug: missiya
+  section: about
+  title: {uz: Missiya va qadriyatlar, ru: Миссия и ценности, en: Mission & values}
+  body:
+    uz: |
+      Bilim, halollik va mehnatsevarlik — maktabimizning asosiy qadriyatlari.
+
+      Biz o‘quvchilarni mustaqil fikrlashga, jamoada ishlashga va o‘z bilimini hayotda qo‘llashga o‘rgatamiz.
+    ru: |
+      Знания, честность и трудолюбие — основные ценности нашей школы.
+
+      Мы учим детей мыслить самостоятельно, работать в команде и применять знания в жизни.
+    en: |
+      Knowledge, honesty and hard work are our core values.
+
+      We teach pupils to think independently, work in teams and apply what they learn.
+- slug: tarix
+  section: about
+  title: {uz: Maktab tarixi, ru: История школы, en: School history}
+  body:
+    uz: Bu yerga maktab tarixini yozing — qachon ochilgan, qanday yutuqlarga erishgan.
+    ru: Здесь будет история школы — когда открылась, каких успехов добилась.
+    en: The school’s history goes here — when it opened and what it has achieved.
+- slug: talim-modeli
+  section: education
+  title: {uz: Ta’lim modeli, ru: Модель обучения, en: Education model}
+  body:
+    uz: Aniq fanlar chuqurlashtirilgan dastur asosida, kichik guruhlarda o‘qitiladi. Darsdan keyin to‘garaklar va olimpiadaga tayyorgarlik mashg‘ulotlari bor.
+    ru: Точные науки изучаются по углублённой программе в небольших группах. После уроков работают кружки и подготовка к олимпиадам.
+    en: Sciences are taught in small groups using an advanced curriculum. After classes there are clubs and olympiad preparation.
+- slug: yotoqxona
+  section: life
+  title: {uz: Yotoqxona, ru: Общежитие, en: Dormitory}
+  body:
+    uz: Uzoq hududlardan kelgan o‘quvchilar uchun zamonaviy yotoqxona mavjud. Yotoqxonada yashovchilar kuniga 4 mahal bepul ovqat bilan ta’minlanadi.
+    ru: Для учеников из отдалённых районов есть современное общежитие. Проживающие получают бесплатное 4-разовое питание.
+    en: Pupils from distant areas can live in our modern dormitory, with 4 free meals a day.
+- slug: togaraklar
+  section: life
+  title: {uz: To‘garaklar, ru: Кружки, en: Clubs}
+  body:
+    uz: Robototexnika, dasturlash, shaxmat, sport va boshqa to‘garaklar.
+    ru: Робототехника, программирование, шахматы, спорт и другие кружки.
+    en: Robotics, programming, chess, sports and more.

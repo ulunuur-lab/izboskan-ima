@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ tx(album.title) }} — {{ tx(site.short_name) }}{% endblock %}
+{% block content %}
+{% with heading=tx(album.title), crumb=t("gallery"), crumb_url=url("gallery"), lead=nicedate(album.date) %}{% include "parts/page_head.html" %}{% endwith %}
+<section class="wrap section-sm">
+  {% if album.photos %}<div class="photos" data-lightbox>
+    {% for p in album.photos %}<a href="{{ asset(p.file) }}" class="photo" data-caption="{{ tx(p.caption) }}"><img src="{{ asset(p.file) }}" alt="{{ tx(p.caption) }}" loading="lazy"></a>{% endfor %}
+  </div>{% else %}<p class="empty">{{ t("nothing_yet") }}</p>{% endif %}
+</section>
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" type="button" aria-label="{{ t('close') }}">×</button>
+  <button class="lb-prev" type="button" aria-label="{{ t('prev') }}">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-next" type="button" aria-label="{{ t('next') }}">›</button>
+</div>
+{% endblock %}

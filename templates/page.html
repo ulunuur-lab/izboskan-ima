@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ tx(page.title) }} — {{ tx(site.short_name) }}{% endblock %}
+{% block description %}{{ tx(page.summary) or tx(page.title) }}{% endblock %}
+{% block content %}
+{% with heading=tx(page.title), lead=tx(page.summary) %}{% include "parts/page_head.html" %}{% endwith %}
+<section class="wrap section-sm {{ 'with-side' if siblings|length > 1 else 'narrow' }}">
+  <article class="article">
+    {% if page.image %}<img class="article-img" src="{{ asset(page.image) }}" alt="">{% endif %}
+    <div class="prose">{{ tx(page.body)|linebreaks }}</div>
+  </article>
+  {% if siblings|length > 1 %}
+  <aside class="side"><nav>
+    {% for s in siblings %}<a href="{{ url('page', s.slug) }}" class="{{ 'on' if s.slug == page.slug }}">{{ tx(s.title) }}</a>{% endfor %}
+  </nav></aside>
+  {% endif %}
+</section>
+{% endblock %}

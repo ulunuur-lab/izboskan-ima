@@ -34,7 +34,7 @@ class BuildTests(unittest.TestCase):
     def test_every_page_exists_in_every_language(self):
         c = self.site.c
         rels = ["", "qabul/", "yangiliklar/", "tadbirlar/", "yonalishlar/", "rahbariyat/",
-                "oqituvchilar/", "galereya/", "hujjatlar/", "aloqa/"]
+                "oqituvchilar/", "galereya/", "hujjatlar/", "aloqa/", "natijalar/"]
         rels += [f"yangiliklar/{n['slug']}/" for n in c["news"]]
         rels += [f"yonalishlar/{p['slug']}/" for p in c["programs"]]
         rels += [f"galereya/{a['slug']}/" for a in c["albums"]]

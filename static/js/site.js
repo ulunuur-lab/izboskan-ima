@@ -54,7 +54,7 @@
       var btn = e.target.closest("[data-cat]");
       if (!btn) return;
       filters.querySelectorAll("[data-cat]").forEach(function (b) { b.classList.toggle("on", b === btn); });
-      list.querySelectorAll(".news-card").forEach(function (card) {
+      list.querySelectorAll("[data-cat]").forEach(function (card) {
         card.hidden = !!btn.dataset.cat && card.dataset.cat !== btn.dataset.cat;
       });
     });

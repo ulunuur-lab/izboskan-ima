@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ t("results") }} — {{ tx(site.short_name) }}{% endblock %}
+{% block content %}
+{% with heading=t("results"), lead=t("results_lead") %}{% include "parts/page_head.html" %}{% endwith %}
+
+{% if results.highlights %}
+<section class="wrap section-sm">
+  <div class="highlights">
+    {% for h in results.highlights %}
+      <div class="highlight"><strong>{{ h.value }}</strong><span>{{ tx(h.label) }}</span></div>
+    {% endfor %}
+  </div>
+  {% if results.by_year %}
+  <h3 class="eyebrow center mt">{{ t("by_year") }}</h3>
+  <div class="years">
+    {% for y in results.by_year %}<div class="year"><strong>{{ y.year }}</strong><span>{{ tx(y.text) }}</span></div>{% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if results.winners %}
+<section class="section-sm wrap">
+  <div class="section-head"><h2>{{ t("top_students") }}</h2></div>
+  {% set cats = results.winners|map(attribute="category")|unique|list %}
+  <div class="filters" data-filters>
+    <button type="button" class="chip-btn on" data-cat="">{{ t("all") }} <small>{{ results.winners|length }}</small></button>
+    {% for c in cats %}<button type="button" class="chip-btn" data-cat="{{ c }}">{{ t("cat_" ~ c) }} <small>{{ results.winners|selectattr("category", "equalto", c)|list|length }}</small></button>{% endfor %}
+  </div>
+  <div class="grid grid-4" data-filter-list>
+    {% for w in results.winners %}
+      <article class="card winner" data-cat="{{ w.category }}">
+        <div class="winner-photo{{ ' ph' if not w.photo }}">
+          {% if w.photo %}<img src="{{ asset(w.photo) }}" alt="{{ tx(w.name) }}" loading="lazy">{% else %}<span aria-hidden="true">{{ "🏅" if w.category == "olympiad" else "🎓" }}</span>{% endif %}
+          <span class="winner-badge">{{ tx(w.badge) }}</span>
+        </div>
+        <div class="card-body"><h3>{{ tx(w.name) }}</h3></div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if results.olympiads %}
+<section class="section section-tint">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ t("olympiads") }}</h2><span class="muted">{{ results.year }}</span></div>
+    {% if results.medals %}
+    <div class="medals">
+      <div class="medal gold"><strong>{{ results.medals.gold }}</strong><span>{{ t("gold") }}</span></div>
+      <div class="medal silver"><strong>{{ results.medals.silver }}</strong><span>{{ t("silver") }}</span></div>
+      <div class="medal bronze"><strong>{{ results.medals.bronze }}</strong><span>{{ t("bronze") }}</span></div>
+    </div>
+    {% endif %}
+    <div class="grid grid-3">
+      {% for o in results.olympiads %}
+        <article class="card pad olympiad">
+          <h3>{{ tx(o.name) }}</h3>
+          {% if o.note %}<p class="muted small">{{ tx(o.note) }}</p>{% endif %}
+          <p class="medal-line"><span class="m gold">{{ o.gold or 0 }} {{ t("gold") }}</span><span class="m silver">{{ o.silver or 0 }} {{ t("silver") }}</span><span class="m bronze">{{ o.bronze or 0 }} {{ t("bronze") }}</span></p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+<p class="wrap muted small center section-sm">* {{ t("verified") }}</p>
+{% endblock %}

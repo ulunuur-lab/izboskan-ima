@@ -35,11 +35,32 @@ about_short:
     Our school is part of the Agency for Specialized Educational Institutions. Pupils are admitted from grade 5 on a competitive basis.
 
     Our goal is to unlock every child’s talent and give them knowledge at an international level.
+founded: 2019       # sample
 stats:
   students: 420
   teachers: 38
   classes: 18
   awards: 25
+
+# "Why parents choose us" — 4 short reasons on the home page
+why:
+  - title: {uz: Bepul va sifatli ta’lim, ru: Бесплатное и качественное обучение, en: Free, high-quality education}
+    text: {uz: "Ta’lim, yotoqxona va ovqatlanish — davlat hisobidan.", ru: "Обучение, общежитие и питание — за счёт государства.", en: "Tuition, dormitory and meals are paid by the state."}
+  - title: {uz: Kuchli o‘qituvchilar, ru: Сильные учителя, en: Strong teachers}
+    text: {uz: Tanlov asosida saralangan, olimpiadaga tayyorlay oladigan pedagoglar., ru: Отобранные по конкурсу педагоги с опытом подготовки к олимпиадам., en: Teachers selected by competition who train olympiad winners.}
+  - title: {uz: Isbotlangan natija, ru: Доказанный результат, en: Proven results}
+    text: {uz: Olimpiada g‘oliblari va yuqori IELTS natijalari har yili oshib bormoqda., ru: Число призёров олимпиад и высоких баллов IELTS растёт каждый год., en: More olympiad medals and high IELTS scores every year.}
+  - title: {uz: Zamonaviy sharoit, ru: Современные условия, en: Modern campus}
+    text: {uz: "Laboratoriyalar, kompyuter xonalari, kutubxona va sport maydonlari.", ru: "Лаборатории, компьютерные классы, библиотека и спортплощадки.", en: "Labs, computer rooms, a library and sports grounds."}
+
+# Reviews from parents and pupils (sample). video: optional YouTube/Telegram link.
+reviews:
+  - name: {uz: O‘quvchi onasi, ru: Мама ученика, en: A pupil’s mother}
+    text: {uz: Farzandim bu maktabda mustaqil fikrlashni o‘rgandi., ru: Мой ребёнок научился здесь мыслить самостоятельно., en: My child learned to think independently here.}
+  - name: {uz: 9-sinf o‘quvchisi, ru: Ученик 9 класса, en: Grade 9 pupil}
+    text: {uz: O‘qituvchilarimiz olimpiadaga tayyorlanishda juda yordam berishadi., ru: Учителя очень помогают готовиться к олимпиадам., en: Our teachers help a lot with olympiad preparation.}
+  - name: {uz: O‘quvchi otasi, ru: Отец ученика, en: A pupil’s father}
+    text: {uz: Yotoqxona sharoiti yaxshi, bolam xotirjam o‘qiyapti., ru: В общежитии хорошие условия, ребёнок спокойно учится., en: The dormitory is good and my son studies with peace of mind.}
 
 contact:
   phone: "+998 XX XXX XX XX"

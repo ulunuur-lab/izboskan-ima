@@ -1,0 +1,47 @@
+# Results page (/natijalar/). All numbers below are SAMPLE — replace with real ones.
+# Pupils' names and photos: only with parents' permission.
+year: 2025/2026
+medals: {gold: 12, silver: 18, bronze: 25}
+highlights:          # big cards at the top
+  - label: {uz: Respublika olimpiadasi g‘oliblari, ru: Призёры республиканской олимпиады, en: National olympiad winners}
+    value: "14"
+  - label: {uz: IELTS eng yuqori ball, ru: Лучший балл IELTS, en: Top IELTS score}
+    value: "8.0"
+  - label: {uz: Bitiruvchilarning OTMga kirishi, ru: Поступление выпускников в вузы, en: Graduates entering university}
+    value: "96%"
+by_year:
+  - year: 2023/2024
+    text: {uz: 9 ta medal · 31 IELTS sertifikati, ru: 9 медалей · 31 сертификат IELTS, en: 9 medals · 31 IELTS certificates}
+  - year: 2024/2025
+    text: {uz: 15 ta medal · 44 IELTS sertifikati, ru: 15 медалей · 44 сертификата IELTS, en: 15 medals · 44 IELTS certificates}
+  - year: 2025/2026
+    text: {uz: 55 ta medal · 52 IELTS sertifikati, ru: 55 медалей · 52 сертификата IELTS, en: 55 medals · 52 IELTS certificates}
+olympiads:
+  - name: {uz: Respublika fan olimpiadasi, ru: Республиканская предметная олимпиада, en: National subject olympiad}
+    note: {uz: Matematika, informatika, fizika, ru: Математика, информатика, физика, en: Maths, CS, physics}
+    gold: 3
+    silver: 5
+    bronze: 6
+  - name: {uz: Viloyat olimpiadasi, ru: Областная олимпиада, en: Regional olympiad}
+    gold: 9
+    silver: 13
+    bronze: 19
+winners:             # category: olympiad / ielts / cefr / sat / other; photo: assets/results/xxx.jpg
+  - name: Ism Familiya
+    category: olympiad
+    badge: {uz: Oltin · Matematika, ru: Золото · Математика, en: Gold · Maths}
+  - name: Ism Familiya
+    category: ielts
+    badge: "IELTS 8.0"
+  - name: Ism Familiya
+    category: ielts
+    badge: "IELTS 7.5"
+  - name: Ism Familiya
+    category: cefr
+    badge: "CEFR C1"
+  - name: Ism Familiya
+    category: olympiad
+    badge: {uz: Kumush · Informatika, ru: Серебро · Информатика, en: Silver · CS}
+  - name: Ism Familiya
+    category: olympiad
+    badge: {uz: Bronza · Fizika, ru: Бронза · Физика, en: Bronze · Physics}

@@ -47,6 +47,7 @@ ROUTES = {
     "album": "galereya/{}/",
     "documents": "hujjatlar/",
     "contact": "aloqa/",
+    "results": "natijalar/",
     "page": "p/{}/",
 }
 
@@ -88,6 +89,7 @@ def load_content():
         "events": events,
         "albums": sorted(load("gallery"), key=lambda a: a["date"], reverse=True),
         "documents": load("documents"),
+        "results": load("results"),
     }
 
 
@@ -221,7 +223,7 @@ class Site:
         for L in LANGS:
             r = partial(self.render, L)
             r("home.html", "", programs=c["programs"][:6], news=c["news"][:3], events=upcoming[:3],
-              albums=c["albums"][:4], leaders=[p for p in c["people"] if p["kind"] == "leader"][:4])
+              albums=c["albums"][:4], results=c["results"], leaders=[p for p in c["people"] if p["kind"] == "leader"][:4])
             r("admissions.html", self.path("admissions"))
             r("news_list.html", self.path("news"), news=c["news"])
             for i, post in enumerate(c["news"]):
@@ -240,6 +242,7 @@ class Site:
                 r("album.html", self.path("album", a["slug"]), album=a)
             r("documents.html", self.path("documents"), documents=c["documents"])
             r("contact.html", self.path("contact"))
+            r("results.html", self.path("results"), results=c["results"])
             for p in c["pages"]:
                 siblings = [s for s in c["pages"] if s["section"] == p["section"] and p["section"] != "none"]
                 r("page.html", self.path("page", p["slug"]), page=p, siblings=siblings)

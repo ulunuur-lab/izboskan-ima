@@ -1,7 +1,7 @@
 # Main school details. Text with uz/ru/en is shown per language;
 # if ru or en is missing, the Uzbek text is used.
 school_name:
-  uz: Izboskan tumani ixtisoslashtirilgan maktabi
+  uz: Izboskan tuman ixtisoslashtirilgan maktabi
   ru: Специализированная школа Избасканского района
   en: Izboskan District Specialized School
 short_name:
@@ -12,16 +12,63 @@ tagline:
   uz: Aniq fanlar va IT bo‘yicha ixtisoslashtirilgan maktab
   ru: Специализированная школа точных наук и IT
   en: A specialized school for science and IT
-logo: ""            # e.g. assets/logo.png
+# Two-line name next to the emblem in the header (as on the logo)
+wordmark_top: {uz: Izboskan tuman, ru: Избасканский район, en: Izboskan District}
+wordmark_main: {uz: Ixtisoslashtirilgan maktabi, ru: Специализированная школа, en: Specialized School}
+logo: ""            # not needed: the emblem is built in (assets/brand)
 hero_image: ""      # e.g. assets/hero.jpg
+hero_video: ""      # later: assets/hero.mp4 (a short muted school video), shown full screen
 hero_title:
-  uz: Iqtidorli bolalar uchun zamonaviy ta’lim maskani
-  ru: Современная школа для одарённых детей
-  en: A modern school for talented children
-hero_text:
-  uz: Matematika, informatika va ingliz tili chuqurlashtirib o‘qitiladi. Ta’lim, yotoqxona va ovqatlanish bepul.
-  ru: Углублённое изучение математики, информатики и английского языка. Обучение, общежитие и питание бесплатны.
-  en: Advanced mathematics, computer science and English. Tuition, dormitory and meals are free.
+  uz: Izboskan tuman ixtisoslashtirilgan maktabi — iqtidorli bolalar aniq fanlar va zamonaviy texnologiyalarni bepul, kuchli ustozlar qo‘lida o‘rganadigan maskan.
+  ru: Специализированная школа Избасканского района — место, где одарённые дети бесплатно изучают точные науки и современные технологии у сильных учителей.
+  en: Izboskan District Specialized School is where talented children study science and modern technology for free, with strong teachers.
+hero_text: ""
+hero_button:
+  label: {uz: Maktab bilan tanishing, ru: Познакомьтесь со школой, en: Get to know the school}
+  link: page:missiya
+
+# Home page, in the order the sections appear
+explore:            # four cards under the hero (image: assets/... when photos arrive)
+  - title: {uz: Ta’lim yo‘nalishlari, ru: Направления обучения, en: Explore our programs}
+    text: {uz: "Matematika, dasturlash, robototexnika, ingliz tili va tabiiy fanlar — chuqurlashtirilgan dastur asosida.", ru: "Математика, программирование, робототехника, английский и естественные науки — по углублённой программе.", en: "Mathematics, programming, robotics, English and the sciences, on an advanced curriculum."}
+    link: programs
+    icon: book
+    image: ""
+  - title: {uz: Maktab hayoti, ru: Школьная жизнь, en: Experience school life}
+    text: {uz: "To‘garaklar, sport, tadbirlar va do‘stlar — darsdan keyin ham qiziqarli.", ru: "Кружки, спорт, мероприятия и друзья — интересно и после уроков.", en: "Clubs, sport, events and friends: there is plenty after class too."}
+    link: events
+    icon: star
+    image: ""
+  - title: {uz: Natijalarimiz, ru: Наши результаты, en: See our results}
+    text: {uz: "Olimpiada medallari, IELTS va CEFR sertifikatlari — har yili ko‘payib bormoqda.", ru: "Медали олимпиад, сертификаты IELTS и CEFR — с каждым годом больше.", en: "Olympiad medals and IELTS and CEFR certificates, more every year."}
+    link: results
+    icon: medal
+    image: ""
+  - title: {uz: Yotoqxona, ru: Общежитие, en: Live on campus}
+    text: {uz: "Uzoq hududlardan kelgan o‘quvchilar uchun zamonaviy yotoqxona va kuniga 4 mahal bepul ovqat.", ru: "Современное общежитие и бесплатное 4-разовое питание для учеников из отдалённых районов.", en: "A modern dormitory and four free meals a day for pupils from distant areas."}
+    link: page:yotoqxona
+    icon: home
+    image: ""
+promos:             # the navy band with three drawings; the middle one is our symbol
+  - icon: pencil
+    title: {uz: Ariza topshirish, ru: Подать заявку, en: Apply to the school}
+    text: {uz: "Qabul tartibi, imtihon va muhim sanalar.", ru: "Порядок приёма, экзамен и важные даты.", en: "How admission works, the exam and key dates."}
+    link: admissions
+  - icon: mark
+    title: {uz: Nega aynan biz, ru: Почему мы, en: Why choose us}
+    text: {uz: "Bepul ta’lim, kuchli ustozlar va isbotlangan natijalar.", ru: "Бесплатное обучение, сильные учителя и доказанные результаты.", en: "Free tuition, strong teachers and proven results."}
+    link: "home#why"
+  - icon: document
+    title: {uz: Kerakli hujjatlar, ru: Необходимые документы, en: What you need}
+    text: {uz: "Ariza uchun nimalar tayyorlash kerak.", ru: "Что подготовить для заявки.", en: "What to prepare before you apply."}
+    link: "admissions#need"
+statement:          # the large dark band with the big serif heading
+  title: {uz: Kelajakni quradigan yosh avlod, ru: Молодое поколение, строящее будущее, en: A young generation building the future}
+  text:
+    uz: Biz har bir o‘quvchining iqtidorini ochishga, uni xalqaro darajadagi bilim va mustaqil fikrlash bilan qurollantirishga intilamiz.
+    ru: Мы стремимся раскрыть талант каждого ученика и дать ему знания международного уровня и умение мыслить самостоятельно.
+    en: We aim to unlock every pupil’s talent and give them international-level knowledge and the habit of independent thinking.
+  button: {label: {uz: Missiyamiz, ru: Наша миссия, en: Our mission}, link: page:missiya}
 about_short:
   uz: |
     Maktabimiz Ixtisoslashtirilgan ta’lim muassasalari agentligi tizimida faoliyat yuritadi. O‘quvchilar 5-sinfdan boshlab tanlov asosida qabul qilinadi.

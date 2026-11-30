@@ -1,12 +1,10 @@
-<article class="card person">
-  <div class="person-photo{{ ' ph' if not person.photo }}">
-    {% if person.photo %}<img src="{{ asset(person.photo) }}" alt="{{ tx(person.name) }}" loading="lazy">{% else %}<span>{{ person.initials }}</span>{% endif %}
+<article class="person reveal">
+  <div class="person-photo">
+    {% if person.photo %}<img src="{{ asset(person.photo) }}" alt="{{ tx(person.name) }}" loading="lazy">{% else %}<span class="person-initials">{{ person.initials }}</span>{% endif %}
   </div>
-  <div class="card-body">
-    <h3>{{ tx(person.name) }}</h3>
-    {% if person.role %}<p class="role">{{ tx(person.role) }}</p>{% endif %}
-    {% if person.subject %}<p class="meta">📘 {{ tx(person.subject) }}</p>{% endif %}
-    {% if person.bio %}<p>{{ tx(person.bio) }}</p>{% endif %}
-    {% if person.reception %}<p class="meta">🗓 {{ t("reception") }}: {{ tx(person.reception) }}</p>{% endif %}
-  </div>
+  <h3>{{ tx(person.name) }}</h3>
+  {% if person.role %}<p class="role">{{ tx(person.role) }}</p>{% endif %}
+  {% if person.subject %}<p class="meta">{{ tx(person.subject) }}</p>{% endif %}
+  {% if person.bio %}<p>{{ tx(person.bio) }}</p>{% endif %}
+  {% if person.reception %}<p class="meta">{{ t("reception") }}: {{ tx(person.reception) }}</p>{% endif %}
 </article>

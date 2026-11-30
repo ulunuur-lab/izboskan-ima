@@ -1,0 +1,98 @@
+# Main navigation bar (6 columns). Each opens a large panel:
+# intro text + main link, two featured links with a line of text, and a list of links.
+# link: a page name (home, admissions, news, events, programs, leadership, teachers,
+# gallery, documents, contact, results), or page:<slug>, program:<slug>, or a full https:// address.
+# Free pages from pages.yaml are added to the list of their section automatically.
+- key: about
+  title: {uz: "Biz haqimizda", ru: "О нас", en: "About"}
+  intro:
+    uz: Izboskan tuman ixtisoslashtirilgan maktabi — aniq fanlar va zamonaviy texnologiyalarga yo‘naltirilgan davlat maktabi. Iqtidorli bolalar bu yerda bepul, kuchli o‘qituvchilar qo‘lida ta’lim oladi.
+    ru: Специализированная школа Избасканского района — государственная школа с упором на точные науки и современные технологии. Одарённые дети учатся здесь бесплатно у сильных учителей.
+    en: Izboskan District Specialized School is a state school focused on science and modern technology. Talented children study here for free with strong teachers.
+  cta: {label: {uz: "Maktab bilan tanishing", ru: "Познакомьтесь со школой", en: "Get to know the school"}, link: page:missiya}
+  featured:
+    - title: {uz: "Rahbariyat", ru: "Руководство", en: "Leadership"}
+      text: {uz: "Maktab rahbarlari va qabul kunlari.", ru: "Руководство школы и приёмные дни.", en: "School leaders and reception hours."}
+      link: leadership
+    - title: {uz: "Fotogalereya", ru: "Фотогалерея", en: "Photo gallery"}
+      text: {uz: "Maktab hayotidan lavhalar.", ru: "Моменты школьной жизни.", en: "Moments from school life."}
+      link: gallery
+  links:
+    - {label: {uz: "Aloqa", ru: "Контакты", en: "Contact"}, link: contact}
+- key: education
+  title: {uz: "Ta’lim", ru: "Обучение", en: "Academics"}
+  intro:
+    uz: Matematika, informatika, ingliz tili va tabiiy fanlar chuqurlashtirilgan dastur asosida, kichik guruhlarda o‘qitiladi.
+    ru: Математика, информатика, английский и естественные науки — по углублённой программе, в небольших группах.
+    en: Mathematics, computer science, English and the natural sciences, taught in small groups on an advanced curriculum.
+  cta: {label: {uz: "Ta’lim yo‘nalishlari", ru: "Направления обучения", en: "Study programs"}, link: programs}
+  featured:
+    - title: {uz: "O‘qituvchilarimiz", ru: "Наши учителя", en: "Our teachers"}
+      text: {uz: "Tanlov asosida saralangan pedagoglar.", ru: "Педагоги, отобранные по конкурсу.", en: "Teachers selected by competition."}
+      link: teachers
+    - title: {uz: "Hujjatlar", ru: "Документы", en: "Documents"}
+      text: {uz: "Nizom, dasturlar va boshqa hujjatlar.", ru: "Устав, программы и другие документы.", en: "Charter, curricula and other documents."}
+      link: documents
+  links: []
+- key: admissions
+  title: {uz: "Qabul", ru: "Приём", en: "Admissions"}
+  intro:
+    uz: 5-sinfga qabul tanlov asosida, faqat ariza.piima.uz portali orqali. Ariza ham, imtihon ham bepul.
+    ru: Приём в 5 класс — на конкурсной основе, только через портал ariza.piima.uz. Заявка и экзамен бесплатны.
+    en: Admission to grade 5 is competitive and only through the ariza.piima.uz portal. Applying and the exam are free.
+  cta: {label: {uz: "Qabul tartibi", ru: "Порядок приёма", en: "How to apply"}, link: admissions}
+  featured:
+    - title: {uz: "Ariza topshirish", ru: "Подать заявку", en: "Apply now"}
+      text: {uz: "Rasmiy portal — ariza.piima.uz.", ru: "Официальный портал — ariza.piima.uz.", en: "The official portal, ariza.piima.uz."}
+      link: https://ariza.piima.uz
+    - title: {uz: "Ko‘p beriladigan savollar", ru: "Частые вопросы", en: "Questions and answers"}
+      text: {uz: "Imtihon, yotoqxona va to‘lov haqida.", ru: "Об экзамене, общежитии и оплате.", en: "About the exam, dormitory and fees."}
+      link: admissions#faq
+  links:
+    - {label: {uz: "Muhim sanalar", ru: "Важные даты", en: "Important dates"}, link: admissions#dates}
+    - {label: {uz: "Kerakli hujjatlar", ru: "Необходимые документы", en: "What you need"}, link: admissions#need}
+- key: results
+  title: {uz: "Natijalar", ru: "Результаты", en: "Results"}
+  intro:
+    uz: Olimpiada g‘oliblari, IELTS va CEFR sertifikatlari, bitiruvchilarimizning yutuqlari.
+    ru: Призёры олимпиад, сертификаты IELTS и CEFR, успехи наших выпускников.
+    en: Olympiad winners, IELTS and CEFR certificates, and our graduates’ achievements.
+  cta: {label: {uz: "Barcha natijalar", ru: "Все результаты", en: "All results"}, link: results}
+  featured:
+    - title: {uz: "Olimpiadalar", ru: "Олимпиады", en: "Olympiads"}
+      text: {uz: "Medallar soni yillar bo‘yicha.", ru: "Медали по годам.", en: "Medals year by year."}
+      link: results#olympiads
+    - title: {uz: "Eng yaxshi natija egalari", ru: "Лучшие результаты", en: "Top achievers"}
+      text: {uz: "O‘quvchilarimiz va ularning yutuqlari.", ru: "Наши ученики и их достижения.", en: "Our pupils and what they achieved."}
+      link: results#top
+  links: []
+- key: life
+  title: {uz: "Maktab hayoti", ru: "Школьная жизнь", en: "School life"}
+  intro:
+    uz: To‘garaklar, sport, tadbirlar va zamonaviy yotoqxona — darsdan tashqari ham hayot qaynaydi.
+    ru: Кружки, спорт, мероприятия и современное общежитие — жизнь кипит и после уроков.
+    en: "Clubs, sport, events and a modern dormitory: life goes on after classes too."
+  cta: {label: {uz: "Tadbirlar", ru: "Мероприятия", en: "Events"}, link: events}
+  featured:
+    - title: {uz: "Fotogalereya", ru: "Фотогалерея", en: "Photo gallery"}
+      text: {uz: "Albomlar va lavhalar.", ru: "Альбомы и моменты.", en: "Albums and moments."}
+      link: gallery
+    - title: {uz: "Yotoqxona", ru: "Общежитие", en: "Dormitory"}
+      text: {uz: "Uzoq hududlardan kelgan o‘quvchilar uchun.", ru: "Для учеников из отдалённых районов.", en: "For pupils from distant areas."}
+      link: page:yotoqxona
+  links: []
+- key: news
+  title: {uz: "Yangiliklar", ru: "Новости", en: "News"}
+  intro:
+    uz: Maktab hayotidagi so‘nggi yangiliklar, e’lonlar va yutuqlar.
+    ru: Последние новости, объявления и достижения школы.
+    en: The latest school news, announcements and achievements.
+  cta: {label: {uz: "Barcha yangiliklar", ru: "Все новости", en: "All news"}, link: news}
+  featured:
+    - title: {uz: "Tadbirlar taqvimi", ru: "Календарь мероприятий", en: "Events calendar"}
+      text: {uz: "Yaqin kunlardagi tadbirlar.", ru: "Ближайшие мероприятия.", en: "What’s coming up."}
+      link: events
+    - title: {uz: "Aloqa", ru: "Контакты", en: "Contact"}
+      text: {uz: "Manzil, telefon va Telegram.", ru: "Адрес, телефон и Telegram.", en: "Address, phone and Telegram."}
+      link: contact
+  links: []

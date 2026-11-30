@@ -1,5 +1,8 @@
 {% set cover = a.cover or (a.photos[0].file if a.photos else "") %}
-<a class="album-tile{{ ' tall' if tall }}{{ ' ph' if not cover }}" href="{{ url('album', a.slug) }}">
-  {% if cover %}<img src="{{ asset(cover) }}" alt="" loading="lazy">{% else %}<span aria-hidden="true">📷</span>{% endif %}
-  <span class="album-title">{{ tx(a.title) }}{% if tall %}<small>{{ nicedate(a.date) }} · {{ a.photos|length }} {{ t("photos") }}</small>{% endif %}</span>
+<a class="album reveal" href="{{ url('album', a.slug) }}">
+  <div class="album-media">
+    {% if cover %}<img src="{{ asset(cover) }}" alt="" loading="lazy">{% else %}<span class="media-art">{{ mark("cream", "album-mark") }}</span>{% endif %}
+  </div>
+  <h3>{{ tx(a.title) }}</h3>
+  <p class="meta">{{ nicedate(a.date) }} · {{ a.photos|length }} {{ t("photos") }}</p>
 </a>

@@ -1,7 +1,14 @@
-<section class="page-head">
-  <div class="wrap">
-    {% if crumb %}<p class="crumb"><a href="{{ crumb_url }}">← {{ crumb }}</a></p>{% endif %}
-    <h1>{{ heading }}</h1>
-    {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+{% from "parts/icons.html" import icon %}
+<section class="page-hero">
+  <div class="page-hero-art" aria-hidden="true">{{ rosette("rosette rosette-page") }}</div>
+  <div class="page-hero-in">
+    <nav class="crumbs" aria-label="breadcrumb">
+      <a href="{{ url('home') }}">{{ emblem("cream", "crumb-emblem") }}{{ t("home_crumb") }}</a>
+      {% if crumb %}{{ icon("chev", "crumb-chev") }}<a href="{{ crumb_url }}">{{ crumb }}</a>{% endif %}
+    </nav>
+    <h1 class="display">{{ heading }}</h1>
   </div>
 </section>
+{% if lead %}
+<div class="page-intro reveal"><p>{{ lead }}</p></div>
+{% endif %}

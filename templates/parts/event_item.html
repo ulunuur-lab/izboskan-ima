@@ -1,8 +1,8 @@
-<article class="event">
-  <div class="event-date"><strong>{{ event.starts.strftime("%d") }}</strong><span>{{ event.starts.strftime("%m.%Y") }}</span></div>
-  <div class="event-body">
+<article class="erow reveal">
+  <div class="datebox datebox-navy"><span>{{ nicedate(event.starts.date()).split(" ")[1][:3] }}</span><strong>{{ event.starts.strftime("%d") }}</strong></div>
+  <div class="erow-body">
     <h3>{{ tx(event.title) }}</h3>
-    <p class="meta">🕒 {{ event.starts.strftime("%H:%M") }}{% if event.location %} · 📍 {{ tx(event.location) }}{% endif %}</p>
+    <p class="meta">{{ event.starts.strftime("%H:%M") }}{% if event.location %} · {{ tx(event.location) }}{% endif %} · {{ event.starts.year }}</p>
     {% if event.description %}<p>{{ tx(event.description)|truncatechars(220) }}</p>{% endif %}
   </div>
 </article>

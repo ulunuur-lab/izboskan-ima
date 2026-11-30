@@ -90,6 +90,7 @@ def load_content():
         "albums": sorted(load("gallery"), key=lambda a: a["date"], reverse=True),
         "documents": load("documents"),
         "results": load("results"),
+        "menu": load("menu"),
     }
 
 
@@ -156,6 +157,59 @@ def nicedate(lang, d):
     return f"{d.day} {MONTHS[lang][d.month - 1]} {d.year}"
 
 
+# ------------------------------------------------------------------ brand
+EMBLEM_PATH = (ROOT / "assets" / "brand" / "emblem.path").read_text().strip()
+EMBLEM_BOX = "0 0 1560 1602"
+
+
+BRAND_COLORS = {"navy": "#003853", "cream": "#dfccb2", "white": "#ffffff"}
+
+
+def brand_files():
+    """SVG files for the emblem and the symbol, one per colour (written into static/img)."""
+    files = {}
+    for name, col in BRAND_COLORS.items():
+        files[f"emblem-{name}.svg"] = (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{EMBLEM_BOX}">'
+            f'<path fill="{col}" fill-rule="evenodd" d="{EMBLEM_PATH}"/></svg>')
+        files[f"mark-{name}.svg"] = (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="320 230 920 820">'
+            f'<defs><clipPath id="c"><ellipse cx="780" cy="615" rx="455" ry="395"/></clipPath></defs>'
+            f'<path clip-path="url(#c)" fill="{col}" fill-rule="evenodd" d="{EMBLEM_PATH}"/></svg>')
+    return files
+
+
+def _brand_img(base, kind, color, cls, alt):
+    return Markup(f'<img class="{cls}" src="{base}static/img/{kind}-{color}.svg" alt="{html.escape(alt)}"'
+                  f'{"" if alt else " aria-hidden=\"true\""}>')
+
+
+def star_path(cx, cy, R, rot=0.0):
+    """8-point star outline, the same geometry as the logo frame."""
+    import math
+    pts = []
+    for k in range(16):
+        r = R if k % 2 == 0 else R * 0.7654
+        a = math.radians(rot + k * 22.5 - 90)
+        pts.append(f"{cx + r * math.cos(a):.1f},{cy + r * math.sin(a):.1f}")
+    return "M" + "L".join(pts) + "Z"
+
+
+def rosette(cls="rosette"):
+    """Large layered star figure for the hero; each ring is drawn in by CSS."""
+    rings = []
+    for i, (R, rot) in enumerate([(470, 0), (400, 22.5), (330, 0), (262, 22.5), (196, 0), (132, 22.5), (70, 0)]):
+        rings.append(f'<path class="ring r{i}" d="{star_path(500, 500, R, rot)}" pathLength="1"/>')
+    circles = "".join(f'<circle class="ring c{i}" cx="500" cy="500" r="{r}" pathLength="1"/>' for i, r in enumerate((490, 362, 228)))
+    spokes = []
+    import math
+    for k in range(16):
+        a = math.radians(k * 22.5)
+        spokes.append(f"M{500 + 70*math.cos(a):.1f},{500 + 70*math.sin(a):.1f}L{500 + 470*math.cos(a):.1f},{500 + 470*math.sin(a):.1f}")
+    return Markup(f'<svg class="{cls}" viewBox="0 0 1000 1000" aria-hidden="true">{circles}'
+                  f'<path class="ring spokes" d="{"".join(spokes)}" pathLength="1"/>{"".join(rings)}</svg>')
+
+
 REL_MARK = "@@root@@/"
 
 
@@ -164,10 +218,10 @@ def make_relative(text, depth):
     prefix = "../" * depth
 
     def fix(m):
-        path = m.group(1)
+        path, _, frag = m.group(1).partition("#")
         if path == "" or path.endswith("/"):
             path += "index.html"
-        return prefix + path
+        return prefix + path + ("#" + frag if frag else "")
 
     return re.sub(re.escape(REL_MARK) + r"""([^"')\s]*)""", fix, text)
 
@@ -194,11 +248,35 @@ class Site:
     def asset(self, rel):
         return f"{self.base}{rel}" if rel else ""
 
+    def link(self, lang, spec):
+        """menu.yaml link: page name, page:<slug>, program:<slug>, name#anchor or https://..."""
+        spec = str(spec)
+        if spec.startswith(("http://", "https://", "tel:", "mailto:")):
+            return spec
+        spec, _, frag = spec.partition("#")
+        kind, _, arg = spec.partition(":")
+        name = {"page": "page", "program": "program", "album": "album", "news": "news_detail"}.get(kind) if arg else kind
+        u = self.url(lang, name, arg) if arg else self.url(lang, name)
+        return u + ("#" + frag if frag else "")
+
+    def search_index(self, lang):
+        c, T = self.c, partial(tx, lang)
+        items = [(ui.t(k, lang), self.url(lang, k)) for k in
+                 ("admissions", "results", "programs", "leadership", "teachers", "news", "events",
+                  "gallery", "documents", "contact")]
+        items += [(T(p["title"]), self.url(lang, "page", p["slug"])) for p in c["pages"]]
+        items += [(T(p["title"]), self.url(lang, "program", p["slug"])) for p in c["programs"]]
+        items += [(T(n["title"]), self.url(lang, "news_detail", n["slug"])) for n in c["news"]]
+        items += [(T(a["title"]), self.url(lang, "album", a["slug"])) for a in c["albums"]]
+        items += [(T(f["q"]), self.url(lang, "admissions") + "#faq") for f in c["adm"].get("faq", [])]
+        return [{"t": t_, "u": u} for t_, u in items if t_]
+
     def render(self, lang, template, rel_path, **ctx):
         c = self.c
         site = c["site"]
         switch_path = "" if rel_path.startswith("_") else rel_path  # 404 page links to home
         menu = {s: [p for p in c["pages"] if p["section"] == s] for s in ("about", "education", "life")}
+        nav = c["menu"]
         pinned = next((n for n in c["news"] if n.get("pinned")), None)
         g = dict(
             lang=lang,
@@ -210,6 +288,12 @@ class Site:
             site=site,
             adm=c["adm"],
             menu=menu,
+            nav=nav,
+            link=partial(self.link, lang),
+            emblem=lambda color="navy", cls="emblem", alt="": _brand_img(self.base, "emblem", color, cls, alt),
+            mark=lambda color="cream", cls="mark": _brand_img(self.base, "mark", color, cls, ""),
+            rosette=rosette,
+            search_index=self.search_index(lang),
             pinned=pinned,
             base=self.base,
             year=self.now.year,
@@ -235,8 +319,11 @@ class Site:
             shutil.rmtree(self.out)
         self.out.mkdir(parents=True)
         shutil.copytree(ROOT / "static", self.out / "static")
+        for name, svg in brand_files().items():
+            (self.out / "static" / "img" / name).write_text(svg, encoding="utf-8")
         if (ROOT / "assets").exists():
-            shutil.copytree(ROOT / "assets", self.out / "assets")
+            shutil.copytree(ROOT / "assets", self.out / "assets",
+                            ignore=shutil.ignore_patterns("brand", "README.md"))
 
         c, now = self.c, self.now
         upcoming = [e for e in c["events"] if e["starts"] >= now]
@@ -244,8 +331,8 @@ class Site:
 
         for L in LANGS:
             r = partial(self.render, L)
-            r("home.html", "", programs=c["programs"][:6], news=c["news"][:3], events=upcoming[:3],
-              albums=c["albums"][:4], results=c["results"], leaders=[p for p in c["people"] if p["kind"] == "leader"][:4])
+            r("home.html", "", programs=c["programs"][:6], news=c["news"][:5], events=upcoming[:4],
+              albums=c["albums"][:6], results=c["results"], leaders=[p for p in c["people"] if p["kind"] == "leader"][:4])
             r("admissions.html", self.path("admissions"))
             r("news_list.html", self.path("news"), news=c["news"])
             for i, post in enumerate(c["news"]):

@@ -4,14 +4,14 @@
 {% with heading=t("results"), lead=t("results_lead") %}{% include "parts/page_head.html" %}{% endwith %}
 
 {% if results.highlights %}
-<section class="wrap section-sm">
-  <div class="highlights">
+<section class="section section-first">
+  <dl class="big-stats big-stats-row">
     {% for h in results.highlights %}
-      <div class="highlight"><strong>{{ h.value }}</strong><span>{{ tx(h.label) }}</span></div>
+      <div><dt>{{ h.value }}</dt><dd>{{ tx(h.label) }}</dd></div>
     {% endfor %}
-  </div>
+  </dl>
   {% if results.by_year %}
-  <h3 class="eyebrow center mt">{{ t("by_year") }}</h3>
+  <h3 class="eyebrow center years-title">{{ t("by_year") }}</h3>
   <div class="years">
     {% for y in results.by_year %}<div class="year"><strong>{{ y.year }}</strong><span>{{ tx(y.text) }}</span></div>{% endfor %}
   </div>
@@ -20,8 +20,8 @@
 {% endif %}
 
 {% if results.winners %}
-<section class="section-sm wrap">
-  <div class="section-head"><h2>{{ t("top_students") }}</h2></div>
+<section class="section" id="top">
+  <div class="section-head"><span class="rule"></span><h2>{{ t("top_students") }}</h2></div>
   {% set cats = results.winners|map(attribute="category")|unique|list %}
   <div class="filters" data-filters>
     <button type="button" class="chip-btn on" data-cat="">{{ t("all") }} <small>{{ results.winners|length }}</small></button>
@@ -31,7 +31,7 @@
     {% for w in results.winners %}
       <article class="card winner" data-cat="{{ w.category }}">
         <div class="winner-photo{{ ' ph' if not w.photo }}">
-          {% if w.photo %}<img src="{{ asset(w.photo) }}" alt="{{ tx(w.name) }}" loading="lazy">{% else %}<span aria-hidden="true">{{ "🏅" if w.category == "olympiad" else "🎓" }}</span>{% endif %}
+          {% if w.photo %}<img src="{{ asset(w.photo) }}" alt="{{ tx(w.name) }}" loading="lazy">{% else %}{{ mark("cream", "winner-mark") }}{% endif %}
           <span class="winner-badge">{{ tx(w.badge) }}</span>
         </div>
         <div class="card-body"><h3>{{ tx(w.name) }}</h3></div>
@@ -42,9 +42,9 @@
 {% endif %}
 
 {% if results.olympiads %}
-<section class="section section-tint">
+<section class="section section-tint" id="olympiads">
   <div class="wrap">
-    <div class="section-head"><h2>{{ t("olympiads") }}</h2><span class="muted">{{ results.year }}</span></div>
+    <div class="section-head"><span class="rule"></span><h2>{{ t("olympiads") }}</h2><span class="muted">{{ results.year }}</span></div>
     {% if results.medals %}
     <div class="medals">
       <div class="medal gold"><strong>{{ results.medals.gold }}</strong><span>{{ t("gold") }}</span></div>

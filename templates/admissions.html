@@ -1,9 +1,10 @@
 {% extends "base.html" %}
+{% from "parts/icons.html" import icon %}
 {% block title %}{{ t("admissions") }} — {{ tx(site.short_name) }}{% endblock %}
 {% block content %}
 {% with heading=t("admissions"), lead=tx(adm.intro) %}{% include "parts/page_head.html" %}{% endwith %}
 
-<section class="wrap section-sm">
+<section class="section section-first">
   <div class="status {{ 'status-open' if adm.open else 'status-closed' }}">
     <div>
       <p class="status-label"><span class="dot"></span>{{ adm.year }} {{ t("adm_for_year") }} · <strong>{{ t("adm_open") if adm.open else t("adm_closed") }}</strong></p>
@@ -14,17 +15,17 @@
   </div>
 
   <div class="facts">
-    {% if adm.grade %}<div class="fact"><span>🎓</span><strong>{{ tx(adm.grade) }}</strong><small>{{ t("grade") }}</small></div>{% endif %}
-    <div class="fact"><span>💸</span><strong>{{ t("free") }}</strong><small>{{ t("free_text") }}</small></div>
-    <div class="fact"><span>💻</span><strong>{{ t("online") }}</strong><small>{{ t("online_text") }}</small></div>
-    {% if adm.exam_short %}<div class="fact"><span>📝</span><strong>{{ t("exam") }}</strong><small>{{ tx(adm.exam_short) }}</small></div>{% endif %}
+    {% if adm.grade %}<div class="fact">{{ icon("star", "fact-ico") }}<strong>{{ tx(adm.grade) }}</strong><small>{{ t("grade") }}</small></div>{% endif %}
+    <div class="fact">{{ icon("medal", "fact-ico") }}<strong>{{ t("free") }}</strong><small>{{ t("free_text") }}</small></div>
+    <div class="fact">{{ icon("home", "fact-ico") }}<strong>{{ t("online") }}</strong><small>{{ t("online_text") }}</small></div>
+    {% if adm.exam_short %}<div class="fact">{{ icon("document", "fact-ico") }}<strong>{{ t("exam") }}</strong><small>{{ tx(adm.exam_short) }}</small></div>{% endif %}
   </div>
 </section>
 
 {% if adm.steps %}
 <section class="section section-tint">
   <div class="wrap">
-    <h2>{{ t("how_to_apply") }}</h2>
+    <div class="section-head"><span class="rule"></span><h2 class="display">{{ t("how_to_apply") }}</h2></div>
     <ol class="steps">
       {% for s in adm.steps %}
         <li class="step"><span class="step-n">{{ "%02d" % loop.index }}</span><h3>{{ tx(s.title) }}</h3>{% if s.text %}<p>{{ tx(s.text) }}</p>{% endif %}</li>
@@ -34,7 +35,7 @@
 </section>
 {% endif %}
 
-<section class="section wrap two-col">
+<section class="section two-col" id="need">
   {% if adm.requirements %}
   <div class="card pad">
     <h2>{{ t("what_you_need") }}</h2>
@@ -42,14 +43,14 @@
   </div>
   {% endif %}
   <div class="card pad warn">
-    <h2>🛡 {{ t("safety_title") }}</h2>
+    <h2>{{ t("safety_title") }}</h2>
     <p>{{ t("safety_text") }}</p>
     {% if adm.call_center %}<p><strong>{{ t("call_center") }}: <a href="tel:{{ adm.call_center }}">{{ adm.call_center }}</a></strong></p>{% endif %}
   </div>
 </section>
 
 {% if adm.exam_info %}
-<section class="section-sm wrap">
+<section class="section section-tight">
   <div class="card pad">
     <h2>{{ t("entrance_exam") }}</h2>
     <div class="prose">{{ tx(adm.exam_info)|linebreaks }}</div>
@@ -58,21 +59,23 @@
 {% endif %}
 
 {% if adm.dates %}
-<section class="section wrap">
-  <h2>{{ t("important_dates") }}</h2>
-  <ol class="timeline">
+<section class="dates-band" id="dates">
+  <div class="events-in">
+  <h2 class="band-title">{{ t("important_dates") }}</h2>
+  <div class="event-cols">
     {% for d in adm.dates %}
-      <li><time datetime="{{ d.date }}">{{ d.date|dmy }}</time><span>{{ tx(d.label) }}</span></li>
+      <div class="event-col reveal"><div class="datebox"><span>{{ nicedate(d.date).split(" ")[1][:3] }}</span><strong>{{ d.date.strftime("%d") }}</strong></div><h3>{{ tx(d.label) }}</h3><p>{{ d.date|dmy }}</p></div>
     {% endfor %}
-  </ol>
-  <p class="muted small">{{ t("dates_note") }}</p>
+  </div>
+  <p class="center muted-light small">{{ t("dates_note") }}</p>
+  </div>
 </section>
 {% endif %}
 
 {% if adm.faq %}
-<section class="section section-tint">
+<section class="section section-tint" id="faq">
   <div class="wrap narrow">
-    <h2>{{ t("faq") }}</h2>
+    <div class="section-head"><span class="rule"></span><h2 class="display">{{ t("faq") }}</h2></div>
     <div class="faq">
       {% for f in adm.faq %}
         <details{{ ' open' if loop.first }}><summary>{{ tx(f.q) }}</summary><div class="prose">{{ tx(f.a)|linebreaks }}</div></details>

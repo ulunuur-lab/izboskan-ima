@@ -1,165 +1,249 @@
 {% extends "base.html" %}
+{% from "parts/icons.html" import icon, socials %}
+{% block body_class %}is-home{% endblock %}
 {% block content %}
-<section class="hero{{ ' hero-img' if site.hero_image }}"{% if site.hero_image %} style="--hero:url('{{ asset(site.hero_image) }}')"{% endif %}>
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-      <span class="badge {{ 'badge-open' if adm.open else 'badge-closed' }}">
-        <span class="dot"></span>{{ adm.year }} · {{ t("adm_open") if adm.open else t("adm_closed") }}
-      </span>
-      <h1>{{ tx(site.hero_title) or tx(site.school_name) }}</h1>
-      {% if site.hero_text %}<p class="lead">{{ tx(site.hero_text) }}</p>{% endif %}
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="{{ url('admissions') }}">{{ t("apply") }}</a>
-        <a class="btn btn-ghost" href="{{ url('results') }}">{{ t("our_results") }}</a>
+
+{# 1. Hero: full-screen picture (video later), statement bottom-left, pause button #}
+<section class="hero" data-hero>
+  <div class="hero-media" aria-hidden="true">
+    {% if site.hero_video %}
+      <video class="hero-video" src="{{ asset(site.hero_video) }}" autoplay muted loop playsinline{% if site.hero_image %} poster="{{ asset(site.hero_image) }}"{% endif %}></video>
+    {% elif site.hero_image %}
+      <img class="hero-photo" src="{{ asset(site.hero_image) }}" alt="">
+    {% else %}
+      <div class="hero-art">
+        <div class="hero-pattern"></div>
+        {{ rosette("rosette") }}
+        {{ emblem("cream", "hero-emblem") }}
       </div>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="orb orb-1">∑</div><div class="orb orb-2">π</div><div class="orb orb-3">{ }</div><div class="orb orb-4">√x</div>
-    </div>
+    {% endif %}
+    <div class="hero-shade"></div>
   </div>
+  <div class="hero-copy">
+    <p class="hero-statement">{{ tx(site.hero_title) }}</p>
+    <a class="btn btn-white" href="{{ link(site.hero_button.link) }}">{{ tx(site.hero_button.label) }}</a>
+  </div>
+  <button class="hero-pause" type="button" data-pause aria-pressed="false" aria-label="{{ t('pause') }}" data-label-pause="{{ t('pause') }}" data-label-play="{{ t('play') }}">
+    <span class="i-pause"></span><span class="i-play"></span>
+  </button>
 </section>
 
-<section class="stats wrap{{ ' stats-5' if site.founded }}" aria-label="{{ t('about') }}">
-  {% if site.founded %}<div class="stat"><strong>{{ site.founded }}</strong><span>{{ t("founded") }}</span></div>{% endif %}
-  <div class="stat"><strong>{{ site.stats.students }}</strong><span>{{ t("students") }}</span></div>
-  <div class="stat"><strong>{{ site.stats.teachers }}</strong><span>{{ t("teachers_n") }}</span></div>
-  <div class="stat"><strong>{{ site.stats.classes }}</strong><span>{{ t("classes") }}</span></div>
-  <div class="stat"><strong>{{ site.stats.awards }}</strong><span>{{ t("awards") }}</span></div>
+{# 2. Four explore cards #}
+<section class="explore" aria-label="{{ t('about') }}">
+  {% for c in site.explore %}
+  <a class="explore-card reveal" href="{{ link(c.link) }}">
+    <div class="explore-media{{ ' has-img' if c.image }}">
+      {% if c.image %}<img src="{{ asset(c.image) }}" alt="" loading="lazy">{% else %}<div class="media-art">{{ icon(c.icon, "media-ico") }}</div>{% endif %}
+    </div>
+    <h3>{{ tx(c.title) }}</h3>
+    <p>{{ tx(c.text) }}</p>
+  </a>
+  {% endfor %}
 </section>
 
-{% if site.about_short %}
-<section class="section wrap about-split">
-  <div>
-    <p class="eyebrow">{{ t("about") }}</p>
-    <h2>{{ tx(site.school_name) }}</h2>
-    <div class="prose">{{ tx(site.about_short)|linebreaks }}</div>
-    {% if menu.about %}<a class="link-arrow" href="{{ url('page', menu.about[0].slug) }}">{{ t("more") }} →</a>{% endif %}
-  </div>
-  {% if leaders %}
-  <div class="leaders-mini">
-    {% for person in leaders %}
-      <div class="leader-mini">
-        <div class="avatar{{ ' ph' if not person.photo }}">{% if person.photo %}<img src="{{ asset(person.photo) }}" alt="" loading="lazy">{% else %}{{ person.initials }}{% endif %}</div>
-        <div><strong>{{ tx(person.name) }}</strong><span>{{ tx(person.role) }}</span></div>
-      </div>
+{# 3. Navy band with three drawings, our symbol in the middle #}
+<section class="promos">
+  <div class="promos-in">
+    {% for p in site.promos %}
+    <a class="promo reveal" href="{{ link(p.link) }}">
+      {% if p.icon == "mark" %}{{ mark("cream", "promo-mark") }}{% else %}{{ icon(p.icon, "promo-ico") }}{% endif %}
+      <h3>{{ tx(p.title) }}</h3>
+      <p>{{ tx(p.text) }}</p>
+    </a>
     {% endfor %}
-    <a class="link-arrow" href="{{ url('leadership') }}">{{ t("leadership") }} →</a>
   </div>
-  {% endif %}
 </section>
-{% endif %}
 
-
+{# 4. Why parents choose us #}
 {% if site.why %}
-<section class="section section-tint">
-  <div class="wrap">
-    <div class="section-head center-head"><div><p class="eyebrow">{{ t("why_eyebrow") }}</p><h2>{{ t("why_title") }}</h2></div></div>
-    <div class="grid grid-4">
-      {% for w in site.why %}
-        <article class="card pad why"><span class="why-n">{{ "%02d" % loop.index }}</span><h3>{{ tx(w.title) }}</h3><p>{{ tx(w.text) }}</p></article>
-      {% endfor %}
-    </div>
+<section class="section why" id="why">
+  <div class="section-head reveal">
+    <span class="rule"></span>
+    <h2 class="display">{{ t("why_title") }}</h2>
+  </div>
+  <div class="why-grid">
+    {% for w in site.why %}
+    <article class="why-item reveal">
+      <span class="why-n">{{ "%02d" % loop.index }}</span>
+      <h3>{{ tx(w.title) }}</h3>
+      <p>{{ tx(w.text) }}</p>
+    </article>
+    {% endfor %}
   </div>
 </section>
 {% endif %}
 
-{% if results and results.highlights %}
-<section class="section results-band">
-  <div class="wrap">
-    <div class="section-head">
-      <div><p class="eyebrow">{{ t("results") }} · {{ results.year }}</p><h2>{{ t("our_results") }}</h2></div>
-      <a class="link-arrow" href="{{ url('results') }}">{{ t("all_results") }} →</a>
+{# 5. Statement band with numbers #}
+<section class="statement">
+  <div class="statement-bg" aria-hidden="true">{{ emblem("cream", "statement-emblem") }}</div>
+  <div class="statement-in">
+    <h2 class="statement-title reveal">{{ tx(site.statement.title) }}</h2>
+    <p class="statement-text reveal">{{ tx(site.statement.text) }}</p>
+    <div class="statement-foot reveal">
+      <div class="lockup">
+        {{ emblem("cream", "lockup-emblem") }}
+        <span><strong>{{ tx(site.wordmark_top) }}</strong>{{ tx(site.wordmark_main) }}</span>
+      </div>
+      <a class="btn btn-line" href="{{ link(site.statement.button.link) }}">{{ tx(site.statement.button.label) }}</a>
     </div>
-    <div class="highlights">
-      {% for h in results.highlights %}<div class="highlight"><strong>{{ h.value }}</strong><span>{{ tx(h.label) }}</span></div>{% endfor %}
-      {% if results.medals %}<div class="highlight"><strong>{{ results.medals.gold + results.medals.silver + results.medals.bronze }}</strong><span>{{ t("medals") }} · {{ results.year }}</span></div>{% endif %}
-    </div>
+    <dl class="numbers reveal">
+      {% if site.founded %}<div><dt>{{ site.founded }}</dt><dd>{{ t("founded") }}</dd></div>{% endif %}
+      <div><dt data-count="{{ site.stats.students }}">{{ site.stats.students }}</dt><dd>{{ t("students") }}</dd></div>
+      <div><dt data-count="{{ site.stats.teachers }}">{{ site.stats.teachers }}</dt><dd>{{ t("teachers_n") }}</dd></div>
+      <div><dt data-count="{{ site.stats.classes }}">{{ site.stats.classes }}</dt><dd>{{ t("classes") }}</dd></div>
+      <div><dt data-count="{{ site.stats.awards }}">{{ site.stats.awards }}</dt><dd>{{ t("awards") }}</dd></div>
+    </dl>
   </div>
 </section>
-{% endif %}
 
+{# 6. Study programs #}
 {% if programs %}
-<section class="section section-tint">
-  <div class="wrap">
-    <div class="section-head">
-      <div><p class="eyebrow">{{ t("education") }}</p><h2>{{ t("programs") }}</h2></div>
-      <a class="link-arrow" href="{{ url('programs') }}">{{ t("all") }} →</a>
-    </div>
-    <div class="grid grid-3">
-      {% for p in programs %}
-        <a class="card program" href="{{ url('program', p.slug) }}">
-          <span class="program-icon" aria-hidden="true">{{ p.icon }}</span>
-          <h3>{{ tx(p.title) }}</h3>
-          {% if p.summary %}<p>{{ tx(p.summary) }}</p>{% endif %}
-        </a>
-      {% endfor %}
+<section class="section programs-sec">
+  <div class="section-head reveal">
+    <span class="rule"></span>
+    <h2 class="display">{{ t("programs") }}</h2>
+    <p class="lead">{{ t("programs_lead") }}</p>
+  </div>
+  <div class="prog-grid">
+    {% for p in programs %}
+    <a class="prog reveal" href="{{ url('program', p.slug) }}">
+      <span class="prog-icon" aria-hidden="true">{{ tx(p.title)[:1] }}</span>
+      <span class="prog-text"><strong>{{ tx(p.title) }}</strong><span>{{ tx(p.summary) }}</span></span>
+      {{ icon("chev", "prog-chev") }}
+    </a>
+    {% endfor %}
+  </div>
+  <p class="center"><a class="arrow-link" href="{{ url('programs') }}">{{ t("all") }} {{ icon("chev", "chev") }}</a></p>
+</section>
+{% endif %}
+
+{# 7. Results: big numbers column + summary #}
+{% if results and results.highlights %}
+<section class="section results-sec">
+  <div class="results-split">
+    <dl class="big-stats reveal">
+      {% for h in results.highlights %}<div><dt>{{ h.value }}</dt><dd>{{ tx(h.label) }}</dd></div>{% endfor %}
+    </dl>
+    <div class="results-copy reveal">
+      <span class="rule rule-left"></span>
+      <h2 class="display">{{ t("our_results") }}</h2>
+      <p class="lead">{{ t("results_lead") }}</p>
+      {% if results.medals %}
+      <div class="medal-row">
+        <div class="medal gold"><strong>{{ results.medals.gold }}</strong><span>{{ t("gold") }}</span></div>
+        <div class="medal silver"><strong>{{ results.medals.silver }}</strong><span>{{ t("silver") }}</span></div>
+        <div class="medal bronze"><strong>{{ results.medals.bronze }}</strong><span>{{ t("bronze") }}</span></div>
+      </div>
+      <p class="muted small">{{ t("medals") }} · {{ results.year }}</p>
+      {% endif %}
+      <a class="arrow-link" href="{{ url('results') }}">{{ t("results_link") }} {{ icon("chev", "chev") }}</a>
     </div>
   </div>
 </section>
 {% endif %}
 
-{% if news %}
-<section class="section wrap">
-  <div class="section-head">
-    <div><p class="eyebrow">{{ t("news") }}</p><h2>{{ t("latest_news") }}</h2></div>
-    <a class="link-arrow" href="{{ url('news') }}">{{ t("all") }} →</a>
-  </div>
-  <div class="grid grid-3">
-    {% for post in news %}{% include "parts/news_card.html" %}{% endfor %}
-  </div>
-</section>
-{% endif %}
-
-{% if events %}
-<section class="section section-tint">
-  <div class="wrap">
-    <div class="section-head">
-      <div><p class="eyebrow">{{ t("life") }}</p><h2>{{ t("upcoming_events") }}</h2></div>
-      <a class="link-arrow" href="{{ url('events') }}">{{ t("all") }} →</a>
-    </div>
-    <div class="events">{% for event in events %}{% include "parts/event_item.html" %}{% endfor %}</div>
-  </div>
-</section>
-{% endif %}
-
-
+{# 8. Reviews #}
 {% if site.reviews %}
-<section class="section section-tint">
-  <div class="wrap">
-    <div class="section-head"><div><p class="eyebrow">{{ t("life") }}</p><h2>{{ t("reviews") }}</h2></div></div>
-    <div class="grid grid-3">
+<section class="reviews" data-slider>
+  <div class="reviews-in">
+    <span class="rule rule-cream"></span>
+    <h2 class="eyebrow-title">{{ t("reviews") }}</h2>
+    <div class="slides">
       {% for r in site.reviews %}
-        <figure class="card pad review">
-          <blockquote>“{{ tx(r.text) }}”</blockquote>
-          <figcaption>— {{ tx(r.name) }}{% if r.video %} · <a href="{{ r.video }}" target="_blank" rel="noopener">▶ video</a>{% endif %}</figcaption>
-        </figure>
+      <figure class="slide{{ ' on' if loop.first }}">
+        <blockquote>“{{ tx(r.text) }}”</blockquote>
+        <figcaption>{{ tx(r.name) }}{% if r.video %} · <a href="{{ r.video }}" target="_blank" rel="noopener">video</a>{% endif %}</figcaption>
+      </figure>
       {% endfor %}
     </div>
-  </div>
-</section>
-{% endif %}
-
-{% if albums %}
-<section class="section wrap">
-  <div class="section-head">
-    <div><p class="eyebrow">{{ t("life") }}</p><h2>{{ t("gallery") }}</h2></div>
-    <a class="link-arrow" href="{{ url('gallery') }}">{{ t("all") }} →</a>
-  </div>
-  <div class="grid grid-4">
-    {% for a in albums %}{% include "parts/album_tile.html" %}{% endfor %}
-  </div>
-</section>
-{% endif %}
-
-<section class="cta">
-  <div class="wrap cta-in">
-    <div>
-      <h2>{{ t("cta_title") }}</h2>
-      <p>{{ t("cta_text") }}</p>
+    {% if site.reviews|length > 1 %}
+    <div class="slider-ctl">
+      <button type="button" class="sl-prev" aria-label="{{ t('prev') }}">{{ icon("chev", "chev flip") }}</button>
+      <div class="dots">{% for r in site.reviews %}<button type="button" class="sdot{{ ' on' if loop.first }}" aria-label="{{ loop.index }}"></button>{% endfor %}</div>
+      <button type="button" class="sl-next" aria-label="{{ t('next') }}">{{ icon("chev", "chev") }}</button>
     </div>
-    <div class="cta-btns">
-      <a class="btn btn-light" href="{{ url('admissions') }}">{{ t("admissions_info") }}</a>
-      <a class="btn btn-outline-light" href="{{ url('contact') }}">{{ t("contact") }}</a>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{# 9. Moments (gallery row) #}
+{% if albums %}
+<section class="section moments">
+  <div class="moments-head reveal">
+    {{ emblem("navy", "moments-emblem") }}
+    <h2><a href="{{ url('gallery') }}">{{ t("moments") }}</a></h2>
+  </div>
+  <div class="moments-row">
+    {% for a in albums %}
+    {% set cover = a.cover or (a.photos[0].file if a.photos else "") %}
+    <a class="moment reveal" href="{{ url('album', a.slug) }}">
+      {% if cover %}<img src="{{ asset(cover) }}" alt="" loading="lazy">{% else %}<span class="moment-art">{{ mark("navy", "moment-mark") }}</span>{% endif %}
+      <span class="moment-cap">{{ tx(a.title) }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{# 10. Stay connected #}
+<section class="connected">
+  <div class="connected-in">
+    <h2>{{ t("stay_connected") }}</h2>
+    {{ socials(site, "socials socials-big") }}
+    {% if site.contact.phone %}<a class="connected-phone" href="tel:{{ site.contact.phone|tel }}">{{ site.contact.phone }}</a>{% endif %}
+  </div>
+</section>
+
+{# 11. News #}
+{% if news %}
+<section class="news-sec">
+  <div class="news-in">
+    <h2 class="band-title">{{ t("school_news") }}</h2>
+    <div class="news-split">
+      {% set lead = news[0] %}
+      <a class="news-lead reveal" href="{{ url('news_detail', lead.slug) }}">
+        <div class="news-media">
+          {% if lead.image %}<img src="{{ asset(lead.image) }}" alt="" loading="lazy">{% else %}<span class="media-art dark">{{ mark("cream", "news-mark") }}</span>{% endif %}
+        </div>
+        <span class="kicker">{{ t("cat_" ~ (lead.category or "news")) }}</span>
+        <h3>{{ tx(lead.title) }}</h3>
+        {% if lead.summary %}<p>{{ tx(lead.summary) }}</p>{% endif %}
+      </a>
+      <ul class="news-list">
+        {% for post in news[1:] %}
+        <li class="reveal"><a href="{{ url('news_detail', post.slug) }}">
+          <h3>{{ tx(post.title) }}</h3>
+          {% if post.summary %}<p>{{ tx(post.summary) }}</p>{% endif %}
+          <time datetime="{{ post.date }}">{{ nicedate(post.date) }}</time>
+        </a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <p class="center"><a class="btn btn-line" href="{{ url('news') }}">{{ t("more_news") }}</a></p>
+  </div>
+</section>
+{% endif %}
+
+{# 12. Events #}
+<section class="events-sec">
+  <div class="events-in">
+    <h2 class="band-title">{{ t("school_events") }}</h2>
+    {% if events %}
+    <div class="event-cols">
+      {% for e in events %}
+      <div class="event-col reveal">
+        <div class="datebox"><span>{{ nicedate(e.starts.date()).split(" ")[1][:3] }}</span><strong>{{ e.starts.strftime("%d") }}</strong></div>
+        <h3>{{ tx(e.title) }}</h3>
+        <p>{{ e.starts.strftime("%H:%M") }}{% if e.location %} · {{ tx(e.location) }}{% endif %}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}<p class="center muted-light">{{ t("nothing_yet") }}</p>{% endif %}
+    <div class="band-btns">
+      <a class="btn btn-line" href="{{ url('events') }}">{{ t("events") }}</a>
+      <a class="btn btn-line" href="{{ url('admissions') }}">{{ t("admissions") }}</a>
+      <a class="btn btn-line" href="{{ url('results') }}">{{ t("results") }}</a>
     </div>
   </div>
 </section>

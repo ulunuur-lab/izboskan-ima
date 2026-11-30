@@ -1,11 +1,10 @@
 {% set cat = post.category or "news" %}
-<article class="card news-card" data-cat="{{ cat }}">
-  <a href="{{ url('news_detail', post.slug) }}" class="card-media{{ ' ph ph-' ~ cat if not post.image }}">
-    {% if post.image %}<img src="{{ asset(post.image) }}" alt="" loading="lazy">{% else %}<span aria-hidden="true">{{ {"achievement": "🏆", "announcement": "📢"}.get(cat, "📰") }}</span>{% endif %}
+<article class="ncard reveal" data-cat="{{ cat }}">
+  <a href="{{ url('news_detail', post.slug) }}" class="ncard-media">
+    {% if post.image %}<img src="{{ asset(post.image) }}" alt="" loading="lazy">{% else %}<span class="media-art">{{ mark("cream", "ncard-mark") }}</span>{% endif %}
   </a>
-  <div class="card-body">
-    <div class="meta"><span class="chip chip-{{ cat }}">{{ t("cat_" ~ cat) }}</span> <time datetime="{{ post.date }}">{{ nicedate(post.date) }}</time></div>
-    <h3><a href="{{ url('news_detail', post.slug) }}">{{ tx(post.title) }}</a></h3>
-    {% if post.summary %}<p>{{ tx(post.summary)|truncatechars(150) }}</p>{% endif %}
-  </div>
+  <span class="kicker">{{ t("cat_" ~ cat) }}</span>
+  <h3><a href="{{ url('news_detail', post.slug) }}">{{ tx(post.title) }}</a></h3>
+  {% if post.summary %}<p>{{ tx(post.summary)|truncatechars(150) }}</p>{% endif %}
+  <time datetime="{{ post.date }}">{{ nicedate(post.date) }}</time>
 </article>

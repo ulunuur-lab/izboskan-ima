@@ -2,13 +2,13 @@
 {% block title %}{{ t("events") }} — {{ tx(site.short_name) }}{% endblock %}
 {% block content %}
 {% with heading=t("events") %}{% include "parts/page_head.html" %}{% endwith %}
-<section class="wrap section-sm">
-  <h2>{{ t("upcoming_events") }}</h2>
-  {% if upcoming %}<div class="events">{% for event in upcoming %}{% include "parts/event_item.html" %}{% endfor %}</div>
+<section class="section section-first">
+  <h2 class="sub-title">{{ t("upcoming_events") }}</h2>
+  {% if upcoming %}<div class="events-list">{% for event in upcoming %}{% include "parts/event_item.html" %}{% endfor %}</div>
   {% else %}<p class="empty">{{ t("nothing_yet") }}</p>{% endif %}
   {% if past %}
-    <h2 class="mt">{{ t("past_events") }}</h2>
-    <div class="events events-past">{% for event in past %}{% include "parts/event_item.html" %}{% endfor %}</div>
+    <h2 class="sub-title" style="margin-top:56px">{{ t("past_events") }}</h2>
+    <div class="events-list past">{% for event in past %}{% include "parts/event_item.html" %}{% endfor %}</div>
   {% endif %}
 </section>
 {% endblock %}

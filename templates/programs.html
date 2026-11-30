@@ -1,15 +1,16 @@
 {% extends "base.html" %}
+{% from "parts/icons.html" import icon %}
 {% block title %}{{ t("programs") }} — {{ tx(site.short_name) }}{% endblock %}
 {% block content %}
-{% with heading=t("programs") %}{% include "parts/page_head.html" %}{% endwith %}
-<section class="wrap section-sm">
-  {% if programs %}<div class="grid grid-3">
+{% with heading=t("programs"), lead=t("programs_lead") %}{% include "parts/page_head.html" %}{% endwith %}
+<section class="section">
+  {% if programs %}<div class="prog-grid">
     {% for p in programs %}
-      <a class="card program" href="{{ url('program', p.slug) }}">
-        {% if p.image %}<img class="program-img" src="{{ asset(p.image) }}" alt="" loading="lazy">{% else %}<span class="program-icon" aria-hidden="true">{{ p.icon }}</span>{% endif %}
-        <h3>{{ tx(p.title) }}</h3>{% if p.summary %}<p>{{ tx(p.summary) }}</p>{% endif %}
-        <span class="link-arrow">{{ t("more") }} →</span>
-      </a>
+    <a class="prog reveal" href="{{ url('program', p.slug) }}">
+      <span class="prog-icon" aria-hidden="true">{{ tx(p.title)[:1] }}</span>
+      <span class="prog-text"><strong>{{ tx(p.title) }}</strong><span>{{ tx(p.summary) }}</span></span>
+      {{ icon("chev", "prog-chev") }}
+    </a>
     {% endfor %}
   </div>{% else %}<p class="empty">{{ t("nothing_yet") }}</p>{% endif %}
 </section>

@@ -68,8 +68,8 @@ class BuildTests(unittest.TestCase):
                 self.assertNotRegex(text, r">\s*None\s*<")
 
     def test_texts_follow_the_language(self):
-        self.assertIn("Izboskan IMA", self.read("uz/index.html"))
-        self.assertIn("Избаскан ИМА", self.read("ru/index.html"))
+        self.assertIn("Izboskan tuman", self.read("uz/index.html"))
+        self.assertIn("Избасканский район", self.read("ru/index.html"))
         self.assertIn("Приём", self.read("ru/index.html"))
         self.assertIn("How to apply", self.read("en/qabul/index.html"))
         self.assertIn('lang="ru"', self.read("ru/aloqa/index.html"))

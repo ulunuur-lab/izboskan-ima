@@ -111,5 +111,20 @@ class BuildTests(unittest.TestCase):
             self.assertIn('href="/uz/qabul/"', (Path(tmp) / "uz" / "index.html").read_text(encoding="utf-8"))
 
 
+    def test_relative_preview_has_no_broken_links(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            build.Site(out, relative=True).build()
+            broken = []
+            for f in out.rglob("*.html"):
+                text = f.read_text(encoding="utf-8")
+                self.assertNotIn(build.REL_MARK, text)
+                for link in re.findall(r'(?:href|src)="([^"#?:]+)"', text):
+                    if not (f.parent / link).resolve().exists():
+                        broken.append(f"{f.relative_to(out)} -> {link}")
+            self.assertEqual(broken, [])
+            self.assertIn('href="uz/qabul/index.html"', (out / "index.html").read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()

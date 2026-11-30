@@ -156,10 +156,30 @@ def nicedate(lang, d):
     return f"{d.day} {MONTHS[lang][d.month - 1]} {d.year}"
 
 
+REL_MARK = "@@root@@/"
+
+
+def make_relative(text, depth):
+    """Turn @@root@@/x/ links into ../../x/index.html for a page `depth` folders deep."""
+    prefix = "../" * depth
+
+    def fix(m):
+        path = m.group(1)
+        if path == "" or path.endswith("/"):
+            path += "index.html"
+        return prefix + path
+
+    return re.sub(re.escape(REL_MARK) + r"""([^"')\s]*)""", fix, text)
+
+
 class Site:
-    def __init__(self, out, base="/"):
+    def __init__(self, out, base="/", relative=False):
         self.out = Path(out)
-        self.base = "/" + base.strip("/") + "/" if base.strip("/") else "/"
+        self.relative = relative  # links like ../qabul/index.html: opens without a web server
+        if relative:
+            self.base = REL_MARK
+        else:
+            self.base = "/" + base.strip("/") + "/" if base.strip("/") else "/"
         self.env = make_env()
         self.c = load_content()
         self.now = dt.datetime.now(TZ)
@@ -201,6 +221,8 @@ class Site:
         g.update(ctx)
         html_text = self.env.get_template(template).render(**g)
         target = self.out / lang / rel_path / "index.html"
+        if self.relative:
+            html_text = make_relative(html_text, len(Path(lang, rel_path).parts))
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html_text, encoding="utf-8")
         self.written.append(f"{lang}/{rel_path}")
@@ -247,6 +269,11 @@ class Site:
                 siblings = [s for s in c["pages"] if s["section"] == p["section"] and p["section"] != "none"]
                 r("page.html", self.path("page", p["slug"]), page=p, siblings=siblings)
 
+        if self.relative:  # preview: the root page is the Uzbek home page; no 404/sitemap needed
+            home = (self.out / DEFAULT_LANG / "index.html").read_text(encoding="utf-8")
+            (self.out / "index.html").write_text(home.replace('"../', '"').replace("'../", "'"), encoding="utf-8")
+            return self
+
         # 404 page (GitHub Pages serves /404.html for unknown addresses)
         self.render(DEFAULT_LANG, "404.html", "_404")
         shutil.move(self.out / DEFAULT_LANG / "_404" / "index.html", self.out / "404.html")
@@ -282,9 +309,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default=str(ROOT / "dist"))
     ap.add_argument("--base", default="/", help="folder the site is served from, e.g. /izboskan-ima/")
+    ap.add_argument("--relative", action="store_true", help="relative links, for previews without a server")
     ap.add_argument("--serve", action="store_true", help="preview at http://127.0.0.1:8000")
     args = ap.parse_args(argv)
-    site = Site(args.out, args.base).build()
+    site = Site(args.out, args.base, args.relative).build()
     print(f"Built {len(site.written)} pages into {args.out}")
     if args.serve:
         import functools

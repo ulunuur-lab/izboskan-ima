@@ -93,6 +93,11 @@
   // ---------------------------------------------------------------- hero pause / play
   var hero = document.querySelector("[data-hero]");
   var pause = hero && hero.querySelector("[data-pause]");
+  // people who ask for less motion get a still first frame
+  if (hero && pause && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var rv = hero.querySelector("video");
+    if (rv) { rv.removeAttribute("autoplay"); rv.pause(); hero.classList.add("paused"); pause.setAttribute("aria-pressed", "true"); }
+  }
   if (pause) pause.addEventListener("click", function () {
     var paused = hero.classList.toggle("paused");
     pause.setAttribute("aria-pressed", paused ? "true" : "false");

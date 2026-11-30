@@ -5,18 +5,26 @@
 
 {# 1. Hero: full-screen picture (video later), statement bottom-left, pause button #}
 <section class="hero" data-hero>
-  <div class="hero-media" aria-hidden="true">
-    {% if site.hero_video %}
-      <video class="hero-video" src="{{ asset(site.hero_video) }}" autoplay muted loop playsinline{% if site.hero_image %} poster="{{ asset(site.hero_image) }}"{% endif %}></video>
-    {% elif site.hero_image %}
-      <img class="hero-photo" src="{{ asset(site.hero_image) }}" alt="">
-    {% else %}
-      <div class="hero-art">
-        <div class="hero-pattern"></div>
-        {{ rosette("rosette") }}
-        {{ emblem("cream", "hero-emblem") }}
-      </div>
+  {# The star figure and emblem always stay on the right; a school video or photo,
+     when given, fills the left side and fades into the navy under the emblem. #}
+  <div class="hero-media{{ ' has-video' if site.hero_video or site.hero_image }}" aria-hidden="true">
+    <div class="hero-art">
+      <div class="hero-pattern"></div>
+      {{ rosette("rosette") }}
+    </div>
+    {% if site.hero_video or site.hero_image %}
+    <div class="hero-film">
+      {% if site.hero_video %}
+        <video class="hero-video" autoplay muted loop playsinline preload="auto"{% if site.hero_image %} poster="{{ asset(site.hero_image) }}"{% endif %}>
+          {% if site.hero_video_webm %}<source src="{{ asset(site.hero_video_webm) }}" type="video/webm">{% endif %}
+          <source src="{{ asset(site.hero_video) }}" type="video/mp4">
+        </video>
+      {% else %}
+        <img class="hero-photo" src="{{ asset(site.hero_image) }}" alt="">
+      {% endif %}
+    </div>
     {% endif %}
+    {{ emblem("cream", "hero-emblem") }}
     <div class="hero-shade"></div>
   </div>
   <div class="hero-copy">

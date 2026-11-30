@@ -17,7 +17,8 @@ wordmark_top: {uz: Izboskan tuman, ru: Избасканский район, en: 
 wordmark_main: {uz: Ixtisoslashtirilgan maktabi, ru: Специализированная школа, en: Specialized School}
 logo: ""            # not needed: the emblem is built in (assets/brand)
 hero_image: ""      # e.g. assets/hero.jpg
-hero_video: ""      # later: assets/hero.mp4 (a short muted school video), shown full screen
+hero_video: ""      # school video, e.g. assets/video/hero.mp4 (short, muted, loops); fills the left side of the hero
+hero_video_webm: "" # optional smaller copy of the same video, e.g. assets/video/hero.webm
 hero_title:
   uz: Izboskan tuman ixtisoslashtirilgan maktabi — iqtidorli bolalar aniq fanlar va zamonaviy texnologiyalarni bepul, kuchli ustozlar qo‘lida o‘rganadigan maskan.
   ru: Специализированная школа Избасканского района — место, где одарённые дети бесплатно изучают точные науки и современные технологии у сильных учителей.

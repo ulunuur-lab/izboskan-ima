@@ -138,7 +138,13 @@ button { font: inherit; color: inherit; }
 /* ------------------------------------------------ home hero */
 .hero { position: relative; min-height: min(calc(100svh - 128px), 820px); display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--navy-3); }
 .hero-media { position: absolute; inset: 0; }
-.hero-video, .hero-photo { width: 100%; height: 100%; object-fit: cover; }
+/* School video (or photo) on the left, fading into the navy under the emblem */
+.hero-film { position: absolute; left: 0; top: 0; bottom: 0; width: 66%; -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 52%, rgba(0,0,0,.55) 74%, transparent 100%); mask-image: linear-gradient(90deg, #000 0%, #000 52%, rgba(0,0,0,.55) 74%, transparent 100%); opacity: 0; animation: film-in 1.4s .2s var(--ease) forwards; }
+.hero-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,29,44,.25), rgba(0,29,44,.05) 40%, rgba(0,56,83,.45) 100%); }
+.hero-video, .hero-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.has-video .hero-shade { background: linear-gradient(90deg, rgba(0,20,32,.55) 0%, rgba(0,20,32,.15) 40%, rgba(0,20,32,0) 60%), linear-gradient(0deg, rgba(0,20,32,.7), rgba(0,20,32,0) 50%); }
+.has-video .hero-emblem { filter: drop-shadow(0 0 40px rgba(0,29,44,.9)) drop-shadow(0 0 24px rgba(223,204,178,.25)); }
+@keyframes film-in { to { opacity: 1; } }
 .hero-art { position: absolute; inset: 0; background: radial-gradient(120% 90% at 78% 30%, #0a5277 0%, var(--navy) 38%, var(--navy-3) 100%); }
 .hero-pattern { position: absolute; inset: 0; background: url("../img/pattern-light.svg") 0 0 / 120px 120px; opacity: .75; -webkit-mask-image: radial-gradient(70% 80% at 75% 40%, #000 20%, transparent 85%); mask-image: radial-gradient(70% 80% at 75% 40%, #000 20%, transparent 85%); animation: drift 60s linear infinite; }
 .rosette { position: absolute; width: min(115vh, 1040px); aspect-ratio: 1; right: -8%; top: 50%; transform: translateY(-50%); color: var(--cream); }
@@ -559,7 +565,7 @@ button { font: inherit; color: inherit; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .js .reveal { opacity: 1; transform: none; }
   .rosette .ring { stroke-dashoffset: 0; }
-  .hero-statement, .hero-copy .btn, .hero-emblem { opacity: 1; }
+  .hero-statement, .hero-copy .btn, .hero-emblem, .hero-film { opacity: 1; }
 }
 
 /* ------------------------------------------------ responsive */
@@ -615,6 +621,9 @@ button { font: inherit; color: inherit; }
   .rosette { width: 150vw; right: -25vw; top: 32%; }
   .hero-emblem { width: 40vw; right: 30vw; top: 32%; }
   .hero-shade { background: linear-gradient(0deg, rgba(0,20,32,.9) 0%, rgba(0,20,32,.5) 50%, rgba(0,20,32,.1) 100%); }
+  .hero-film { width: 100%; height: 62%; bottom: auto; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
+  .has-video .hero-emblem { width: 24vw; right: 6vw; top: 54%; }
+  .has-video .hero-shade { background: linear-gradient(0deg, rgba(0,20,32,.92) 0%, rgba(0,20,32,.55) 40%, rgba(0,20,32,0) 70%); }
   .hero-copy .btn { width: 100%; }
   .hero-pause { top: 16px; bottom: auto; left: 16px; right: auto; width: 42px; height: 42px; }
   .explore { grid-template-columns: 1fr; }

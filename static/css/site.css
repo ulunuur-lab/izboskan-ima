@@ -138,12 +138,23 @@ button { font: inherit; color: inherit; }
 /* ------------------------------------------------ home hero */
 .hero { position: relative; min-height: min(calc(100svh - 128px), 820px); display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--navy-3); }
 .hero-media { position: absolute; inset: 0; }
-/* School video (or photo) on the left, fading into the navy under the emblem */
-.hero-film { position: absolute; left: 0; top: 0; bottom: 0; width: 66%; -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 52%, rgba(0,0,0,.55) 74%, transparent 100%); mask-image: linear-gradient(90deg, #000 0%, #000 52%, rgba(0,0,0,.55) 74%, transparent 100%); opacity: 0; animation: film-in 1.4s .2s var(--ease) forwards; }
-.hero-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,29,44,.25), rgba(0,29,44,.05) 40%, rgba(0,56,83,.45) 100%); }
-.hero-video, .hero-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
-.has-video .hero-shade { background: linear-gradient(90deg, rgba(0,20,32,.55) 0%, rgba(0,20,32,.15) 40%, rgba(0,20,32,0) 60%), linear-gradient(0deg, rgba(0,20,32,.7), rgba(0,20,32,0) 50%); }
-.has-video .hero-emblem { filter: drop-shadow(0 0 40px rgba(0,29,44,.9)) drop-shadow(0 0 24px rgba(223,204,178,.25)); }
+/* School video (or photo): fills the whole hero behind the star figure and emblem.
+   Layers: video -> navy shade -> star pattern + rosette -> emblem -> text. */
+.hero-film { position: absolute; inset: 0; z-index: 0; overflow: hidden; opacity: 0; animation: film-in 1.6s .1s var(--ease) forwards; }
+.hero-video, .hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; display: block; transform: scale(1.08); transform-origin: 0% 62%; filter: saturate(.8) contrast(1.06) brightness(.92); }
+.has-video .hero-shade { z-index: 1; background:
+  linear-gradient(90deg, rgba(0,20,32,.72) 0%, rgba(0,20,32,.32) 30%, rgba(0,29,44,.10) 47%, rgba(0,29,44,.42) 66%, rgba(0,29,44,.78) 100%),
+  linear-gradient(0deg, rgba(0,20,32,.70) 0%, rgba(0,20,32,0) 42%),
+  linear-gradient(180deg, rgba(0,29,44,.35) 0%, rgba(0,29,44,0) 22%),
+  rgba(0,56,83,.28); }
+.has-video .hero-art { z-index: 2; background: none; }
+.has-video .hero-pattern { opacity: .55; }
+.has-video .rosette .ring { opacity: .42; }
+.has-video .rosette .spokes { opacity: .12; }
+.has-video .hero-emblem { z-index: 3; filter: drop-shadow(0 0 36px rgba(0,20,32,.95)) drop-shadow(0 0 18px rgba(0,29,44,.8)); }
+.has-video ~ .hero-copy { max-width: 560px; }
+.has-video ~ .hero-copy .hero-statement { font-size: clamp(1.15rem, 1.65vw, 1.5rem); }
+.has-video ~ .hero-copy .hero-statement { text-shadow: 0 2px 20px rgba(0,20,32,.7); }
 @keyframes film-in { to { opacity: 1; } }
 .hero-art { position: absolute; inset: 0; background: radial-gradient(120% 90% at 78% 30%, #0a5277 0%, var(--navy) 38%, var(--navy-3) 100%); }
 .hero-pattern { position: absolute; inset: 0; background: url("../img/pattern-light.svg") 0 0 / 120px 120px; opacity: .75; -webkit-mask-image: radial-gradient(70% 80% at 75% 40%, #000 20%, transparent 85%); mask-image: radial-gradient(70% 80% at 75% 40%, #000 20%, transparent 85%); animation: drift 60s linear infinite; }
@@ -174,7 +185,7 @@ button { font: inherit; color: inherit; }
 @keyframes emblem-in { from { opacity: 0; transform: translateY(-50%) scale(.85); } to { opacity: .95; transform: translateY(-50%) scale(1); } }
 
 /* ------------------------------------------------ explore cards */
-.explore { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 10px; padding: 0 var(--gutter); max-width: 1440px; margin: 0 auto; }
+.explore { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 10px; padding: 0 var(--gutter); max-width: none; margin: 0 auto; }
 .explore-card { display: block; padding: 22px 22px 34px; color: var(--ink); position: relative; }
 .explore-card + .explore-card::before { content: ""; position: absolute; left: -5px; top: 32%; bottom: 24px; width: 1px; background: var(--line); }
 .explore-media { aspect-ratio: 16 / 10; overflow: hidden; margin: -22px -22px 18px; }
@@ -621,9 +632,10 @@ button { font: inherit; color: inherit; }
   .rosette { width: 150vw; right: -25vw; top: 32%; }
   .hero-emblem { width: 40vw; right: 30vw; top: 32%; }
   .hero-shade { background: linear-gradient(0deg, rgba(0,20,32,.9) 0%, rgba(0,20,32,.5) 50%, rgba(0,20,32,.1) 100%); }
-  .hero-film { width: 100%; height: 62%; bottom: auto; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
-  .has-video .hero-emblem { width: 24vw; right: 6vw; top: 54%; }
-  .has-video .hero-shade { background: linear-gradient(0deg, rgba(0,20,32,.92) 0%, rgba(0,20,32,.55) 40%, rgba(0,20,32,0) 70%); }
+  .hero-video, .hero-photo { transform: scale(1.22); transform-origin: 47% 100%; object-position: 47% 50%; }
+  .has-video .rosette { top: 20%; }
+  .has-video .hero-emblem { width: 24vw; right: 38vw; top: 20%; }
+  .has-video .hero-shade { background: linear-gradient(0deg, rgba(0,20,32,.92) 0%, rgba(0,20,32,.55) 38%, rgba(0,20,32,.15) 62%, rgba(0,29,44,.45) 100%), rgba(0,56,83,.25); }
   .hero-copy .btn { width: 100%; }
   .hero-pause { top: 16px; bottom: auto; left: 16px; right: auto; width: 42px; height: 42px; }
   .explore { grid-template-columns: 1fr; }

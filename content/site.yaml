@@ -16,8 +16,8 @@ tagline:
 wordmark_top: {uz: Izboskan tuman, ru: Избасканский район, en: Izboskan District}
 wordmark_main: {uz: Ixtisoslashtirilgan maktabi, ru: Специализированная школа, en: Specialized School}
 logo: ""            # not needed: the emblem is built in (assets/brand)
-hero_image: ""      # e.g. assets/hero.jpg
-hero_video: ""      # school video, e.g. assets/video/hero.mp4 (short, muted, loops); fills the left side of the hero
+hero_image: "assets/video/hero.jpg"   # first frame, shown while the video loads
+hero_video: "assets/video/hero.mp4"   # school video (short, muted, loops), fills the whole hero behind the emblem; make it with tools/prepare_video.sh
 hero_video_webm: "" # optional smaller copy of the same video, e.g. assets/video/hero.webm
 hero_title:
   uz: Izboskan tuman ixtisoslashtirilgan maktabi — iqtidorli bolalar aniq fanlar va zamonaviy texnologiyalarni bepul, kuchli ustozlar qo‘lida o‘rganadigan maskan.

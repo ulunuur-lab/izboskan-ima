@@ -686,7 +686,7 @@ button { font: inherit; color: inherit; }
   :root { --navh: 49px; }
   .masthead { background: transparent; box-shadow: none; }
   .mast-top { background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.06); position: relative; z-index: 2; }
-  .mainnav { background: rgba(0, 46, 70, .38); background-image: none; box-shadow: none; border-top: 1px solid rgba(223,204,178,.28); border-bottom: 1px solid rgba(223,204,178,.38); -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%); transition: background-color .4s var(--ease); }
+  .mainnav { background: rgba(0, 46, 70, .315); background-image: none; box-shadow: none; border-top: 1px solid rgba(223,204,178,.28); border-bottom: 1px solid rgba(223,204,178,.38); -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%); transition: background-color .4s var(--ease); }
   .mainnav::before { content: ""; position: absolute; inset: 0; background: url("../img/pattern-light.svg") 0 0 / 64px 64px; opacity: .9; pointer-events: none; }
   .nav-cols { position: relative; }
   .nav-col + .nav-col .nav-btn { border-left: 1px solid rgba(223,204,178,.18); }
@@ -696,3 +696,13 @@ button { font: inherit; color: inherit; }
   main > .hero:first-child, main > .page-hero:first-child { margin-top: calc(-1 * var(--navh)); }
   main > .page-hero:first-child .page-hero-in { padding-top: calc(48px + var(--navh)); }
 }
+
+/* Hero emblem placement B (Dec 1): emblem small in the bottom-right corner, the star figure
+   rising from that corner around it; the building in the middle stays clear. */
+@media (min-width: 761px) {
+  .hero { --ew: clamp(150px, 13vw, 210px); --er: clamp(56px, 5vw, 90px); --eb: clamp(92px, 11vh, 124px); --rw: clamp(700px, 64vw, 980px); }
+  .hero-emblem { width: var(--ew); right: var(--er); top: auto; bottom: var(--eb); transform: none; animation: emblem-in-b 2.2s 1.2s var(--ease) forwards; }
+  .hero .rosette { width: var(--rw); top: auto; right: calc(var(--er) + var(--ew) / 2 - var(--rw) / 2); bottom: calc(var(--eb) + var(--ew) * .51 - var(--rw) / 2); transform: none; animation: spin-b 240s linear infinite; }
+}
+@keyframes spin-b { to { transform: rotate(360deg); } }
+@keyframes emblem-in-b { from { opacity: 0; transform: scale(.85); } to { opacity: .95; transform: none; } }

@@ -170,6 +170,14 @@
     if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("in");
   }); }, 1600);
 
+  // ---------------------------------------------------------------- nav bar turns solid after the hero
+  var firstBand = document.querySelector("main > .hero, main > .page-hero");
+  function onScroll() {
+    var limit = firstBand ? firstBand.offsetHeight - 140 : 80;
+    body.classList.toggle("scrolled", window.scrollY > limit);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
   // ---------------------------------------------------------------- back to top
   var topBtn = document.getElementById("toTop");
   if (topBtn) {

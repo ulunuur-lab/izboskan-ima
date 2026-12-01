@@ -45,3 +45,15 @@ winners:             # category: olympiad / ielts / cefr / sat / other; photo: a
   - name: Ism Familiya
     category: olympiad
     badge: {uz: Bronza · Fizika, ru: Бронза · Физика, en: Bronze · Physics}
+
+# Universities where graduates study (home page carousel). SAMPLE list - replace with the real one.
+# logo: put the file in assets/universities/ (PNG with transparent background or SVG), e.g. assets/universities/nuu.png
+universities:
+  - {short: "NUU", name: {uz: "O‘zbekiston Milliy universiteti", ru: "Национальный университет Узбекистана", en: "National University of Uzbekistan"}}
+  - {short: "TATU", name: {uz: "Toshkent axborot texnologiyalari universiteti", ru: "Ташкентский университет информационных технологий", en: "Tashkent University of Information Technologies"}}
+  - {short: "IUT", name: {uz: "Toshkentdagi Inha universiteti", ru: "Университет Инха в Ташкенте", en: "Inha University in Tashkent"}}
+  - {short: "WIUT", name: {uz: "Toshkentdagi Vestminster xalqaro universiteti", ru: "Международный университет Вестминстер в Ташкенте", en: "Westminster International University in Tashkent"}}
+  - {short: "TTPU", name: {uz: "Toshkentdagi Turin politexnika universiteti", ru: "Туринский политехнический университет в Ташкенте", en: "Turin Polytechnic University in Tashkent"}}
+  - {short: "NewUU", name: {uz: "Yangi O‘zbekiston universiteti", ru: "Университет Новый Узбекистан", en: "New Uzbekistan University"}}
+  - {short: "ADU", name: {uz: "Andijon davlat universiteti", ru: "Андижанский государственный университет", en: "Andijan State University"}}
+  - {short: "AU", name: {uz: "Amity universiteti, Toshkent", ru: "Университет Амити в Ташкенте", en: "Amity University Tashkent"}}

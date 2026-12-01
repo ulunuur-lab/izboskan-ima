@@ -749,3 +749,23 @@ body { background: var(--pearl); background-image: radial-gradient(1200px 600px 
   padding-top: calc(var(--curve) * .55); padding-bottom: calc(var(--curve) * .55);
 }
 .curved + .curved { margin-top: 0; }
+
+/* the area around a curved band shows the colours of the sections above and below it */
+.curve-wrap { background: linear-gradient(180deg, var(--above, #fbf9f4) 50%, var(--below, #fbf9f4) 50%); }
+
+/* universities carousel: logos glide right-to-left along the band's curve (positions set in site.js) */
+.unis { position: relative; overflow: hidden; color: #fff; text-align: center; background-color: #002b45;
+  background-image: url("../img/pattern-light.svg"), var(--navy-shine); background-size: 120px 120px, auto, auto; }
+.unis-head { padding-top: clamp(64px, 7vw, 96px); }
+.unis .eyebrow-title { margin-bottom: 0; }
+.unis-track { position: relative; height: clamp(250px, 24vw, 320px); margin: 10px 0 8px; }
+.uni { position: absolute; left: 0; top: 0; width: 170px; margin-left: -85px; display: flex; flex-direction: column; align-items: center; gap: 12px; will-change: transform, opacity; }
+.uni-logo { width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; position: relative;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #f3ece0 70%); box-shadow: 0 10px 30px rgba(0,10,20,.45), 0 0 0 1px rgba(223,204,178,.7), 0 0 0 6px rgba(223,204,178,.12); }
+.uni-logo::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; border: 1px solid rgba(0,56,83,.25); }
+.uni-logo span { font: 600 1.35rem/1 var(--display); font-variation-settings: "opsz" 9; color: var(--navy); letter-spacing: .02em; }
+.uni-logo img { width: 74%; height: 74%; object-fit: contain; }
+.uni-name { font: 500 13px/1.3 var(--sans); letter-spacing: .02em; color: rgba(255,255,255,.88); margin: 0; max-width: 170px; }
+.unis .arrow-light { color: var(--cream); padding-bottom: clamp(56px, 6vw, 84px); display: inline-flex; }
+.unis .arrow-light:hover { color: #fff; }
+@media (max-width: 760px) { .uni { width: 120px; margin-left: -60px; } .uni-logo { width: 84px; height: 84px; } .uni-logo span { font-size: 1.05rem; } .uni-name { font-size: 11.5px; max-width: 120px; } .unis-track { height: 240px; } }

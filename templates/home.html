@@ -50,6 +50,7 @@
 </section>
 
 {# 3. Navy band with three drawings, our symbol in the middle #}
+<div class="curve-wrap" style="--above:#fbf9f4;--below:#fbf9f4">
 <section class="promos curved">
   <div class="promos-in">
     {% for p in site.promos %}
@@ -61,6 +62,7 @@
     {% endfor %}
   </div>
 </section>
+</div>
 
 {# 4. Why parents choose us #}
 {% if site.why %}
@@ -82,6 +84,7 @@
 {% endif %}
 
 {# 5. Statement band with numbers #}
+<div class="curve-wrap" style="--above:#fbf9f4;--below:#fbf9f4">
 <section class="statement curved">
   <div class="statement-bg" aria-hidden="true">{{ emblem("cream", "statement-emblem") }}</div>
   <div class="statement-in">
@@ -103,6 +106,7 @@
     </dl>
   </div>
 </section>
+</div>
 
 {# 6. Study programs #}
 {% if programs %}
@@ -150,29 +154,27 @@
 </section>
 {% endif %}
 
-{# 8. Reviews #}
-{% if site.reviews %}
-<section class="reviews curved" data-slider>
-  <div class="reviews-in">
+{# 8. Universities our graduates study at: logos glide right-to-left along the band's curve #}
+{% if results and results.universities %}
+<div class="curve-wrap" style="--above:#f3ebdc;--below:#fbf9f4">
+<section class="unis curved" data-unis>
+  <div class="unis-head">
     <span class="rule rule-cream"></span>
-    <h2 class="eyebrow-title">{{ t("reviews") }}</h2>
-    <div class="slides">
-      {% for r in site.reviews %}
-      <figure class="slide{{ ' on' if loop.first }}">
-        <blockquote>“{{ tx(r.text) }}”</blockquote>
-        <figcaption>{{ tx(r.name) }}{% if r.video %} · <a href="{{ r.video }}" target="_blank" rel="noopener">video</a>{% endif %}</figcaption>
-      </figure>
-      {% endfor %}
-    </div>
-    {% if site.reviews|length > 1 %}
-    <div class="slider-ctl">
-      <button type="button" class="sl-prev" aria-label="{{ t('prev') }}">{{ icon("chev", "chev flip") }}</button>
-      <div class="dots">{% for r in site.reviews %}<button type="button" class="sdot{{ ' on' if loop.first }}" aria-label="{{ loop.index }}"></button>{% endfor %}</div>
-      <button type="button" class="sl-next" aria-label="{{ t('next') }}">{{ icon("chev", "chev") }}</button>
-    </div>
-    {% endif %}
+    <h2 class="eyebrow-title">{{ t("unis_title") }}</h2>
   </div>
+  <div class="unis-track" aria-label="{{ t('unis_title') }}">
+    {% for u in results.universities %}
+    <div class="uni">
+      <div class="uni-logo{{ ' has-img' if u.logo }}">
+        {% if u.logo %}<img src="{{ asset(u.logo) }}" alt="{{ tx(u.name) }}">{% else %}<span>{{ u.short }}</span>{% endif %}
+      </div>
+      <p class="uni-name">{{ tx(u.name) }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="center"><a class="arrow-link arrow-light" href="{{ url('results') }}">{{ t("results_link") }}</a></p>
 </section>
+</div>
 {% endif %}
 
 {# 9. Moments (gallery row) #}

@@ -120,6 +120,8 @@ STRINGS = {
     "results_link": ("Natijalarni ko‘rish", "Смотреть результаты", "View our results"),
     "home_crumb": ("Bosh sahifa", "Главная", "Home"),
     "sample_note": ("Namuna uchun ma’lumot", "Пример данных", "Sample content"),
+    "unis_title": ("Bitiruvchilarimiz o‘qiyotgan universitetlar", "Университеты, где учатся наши выпускники",
+                   "Universities where our graduates study"),
     # contact
     "contact_us": ("Biz bilan bog‘laning", "Свяжитесь с нами", "Get in touch"),
     "address": ("Manzil", "Адрес", "Address"),

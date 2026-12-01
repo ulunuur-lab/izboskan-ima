@@ -59,6 +59,7 @@
 {% endif %}
 
 {% if adm.dates %}
+<div class="curve-wrap" style="--above:#fbf9f4;--below:#f7f3ea">
 <section class="dates-band curved" id="dates">
   <div class="events-in">
   <h2 class="band-title">{{ t("important_dates") }}</h2>
@@ -70,6 +71,7 @@
   <p class="center muted-light small">{{ t("dates_note") }}</p>
   </div>
 </section>
+</div>
 {% endif %}
 
 {% if adm.faq %}

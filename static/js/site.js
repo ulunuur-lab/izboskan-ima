@@ -178,6 +178,40 @@
   }
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
+  // ---------------------------------------------------------------- universities carousel along the curve
+  document.querySelectorAll("[data-unis]").forEach(function (band) {
+    var track = band.querySelector(".unis-track");
+    var items = Array.prototype.slice.call(track.querySelectorAll(".uni"));
+    if (!items.length) return;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var W, H, gap, total, offset = 0, last = null, paused = false;
+    function layout() {
+      W = track.clientWidth; H = track.clientHeight;
+      gap = W < 700 ? 150 : 230;
+      total = Math.max(items.length * gap, W + gap * 2);
+    }
+    function place() {
+      items.forEach(function (el, i) {
+        var x = ((i * gap - offset) % total + total) % total - gap;   // wraps around
+        var u = Math.max(-1, Math.min(1, (x / W) * 2 - 1));            // -1 left edge .. 1 right edge
+        var y = H * 0.30 * (1 - u * u);                                 // follows the band's curve: lower in the middle
+        var rot = -u * 9;                                               // tilt along the curve
+        var sc = 0.82 + 0.22 * (1 - u * u);                             // a little larger in the middle
+        el.style.transform = "translate(" + x + "px," + (y + 6) + "px) rotate(" + rot + "deg) scale(" + sc + ")";
+        el.style.opacity = Math.max(0, 1 - Math.pow(Math.abs(u), 6));
+      });
+    }
+    function tick(t) {
+      if (last !== null && !paused) offset += (t - last) * (W < 700 ? 0.035 : 0.05);
+      last = t; place(); requestAnimationFrame(tick);
+    }
+    layout(); place();
+    window.addEventListener("resize", function () { layout(); place(); });
+    band.addEventListener("mouseenter", function () { paused = true; });
+    band.addEventListener("mouseleave", function () { paused = false; });
+    if (!reduce) requestAnimationFrame(tick);
+  });
+
   // ---------------------------------------------------------------- back to top
   var topBtn = document.getElementById("toTop");
   if (topBtn) {

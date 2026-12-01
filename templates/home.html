@@ -50,7 +50,7 @@
 </section>
 
 {# 3. Navy band with three drawings, our symbol in the middle #}
-<section class="promos">
+<section class="promos curved">
   <div class="promos-in">
     {% for p in site.promos %}
     <a class="promo reveal" href="{{ link(p.link) }}">
@@ -82,7 +82,7 @@
 {% endif %}
 
 {# 5. Statement band with numbers #}
-<section class="statement">
+<section class="statement curved">
   <div class="statement-bg" aria-hidden="true">{{ emblem("cream", "statement-emblem") }}</div>
   <div class="statement-in">
     <h2 class="statement-title reveal">{{ tx(site.statement.title) }}</h2>
@@ -152,7 +152,7 @@
 
 {# 8. Reviews #}
 {% if site.reviews %}
-<section class="reviews" data-slider>
+<section class="reviews curved" data-slider>
   <div class="reviews-in">
     <span class="rule rule-cream"></span>
     <h2 class="eyebrow-title">{{ t("reviews") }}</h2>

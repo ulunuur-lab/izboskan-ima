@@ -89,7 +89,7 @@ button { font: inherit; color: inherit; }
 .util-links a, .util-toggle { font: 700 12px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); background: none; border: 0; cursor: pointer; padding: 6px 0; display: inline-flex; align-items: center; gap: 6px; }
 .util-links a:hover, .util-toggle:hover { color: var(--navy); }
 .util-phone a { color: var(--navy); letter-spacing: .02em; }
-.caret { width: 10px; height: 6px; transition: transform .25s; }
+.caret { width: 11px; height: 8px; transition: transform .3s var(--ease); }
 .util-drop { position: relative; }
 .util-panel { position: absolute; right: 0; top: calc(100% + 10px); background: #fff; min-width: 170px; box-shadow: 0 12px 30px rgba(0,0,0,.15); border-top: 3px solid var(--navy); padding: 6px 0; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s, transform .2s, visibility .2s; z-index: 60; }
 .util-drop.open .util-panel { opacity: 1; visibility: visible; transform: none; }
@@ -686,7 +686,7 @@ button { font: inherit; color: inherit; }
   :root { --navh: 49px; }
   .masthead { background: transparent; box-shadow: none; }
   .mast-top { background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.06); position: relative; z-index: 2; }
-  .mainnav { background: rgba(0, 46, 70, .16); background-image: none; box-shadow: none; border-top: 1px solid rgba(223,204,178,.28); border-bottom: 1px solid rgba(223,204,178,.38); -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%); transition: background-color .4s var(--ease); }
+  .mainnav { background: rgba(0, 46, 70, .07); background-image: none; box-shadow: none; border-top: 1px solid rgba(223,204,178,.28); border-bottom: 1px solid rgba(223,204,178,.38); -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%); transition: background-color .4s var(--ease); }
   .mainnav::before { content: ""; position: absolute; inset: 0; background: url("../img/pattern-light.svg") 0 0 / 64px 64px; opacity: .9; pointer-events: none; }
   .nav-cols { position: relative; }
   .nav-col + .nav-col .nav-btn { border-left: 1px solid rgba(223,204,178,.18); }
@@ -706,3 +706,46 @@ button { font: inherit; color: inherit; }
 }
 @keyframes spin-b { to { transform: rotate(360deg); } }
 @keyframes emblem-in-b { from { opacity: 0; transform: scale(.85); } to { opacity: .95; transform: none; } }
+
+/* ------------------------------------------------ Dec 1: majestic colours + curved bands */
+:root {
+  --pearl: #fbf9f4;           /* warm, bright "majestic" white for the page */
+  --pearl-2: #f4efe4;         /* soft ivory for tinted sections */
+  --tint: #f5f1e8;
+  --cream-3: #f7f1e6;
+  --navy-shine: radial-gradient(120% 140% at 50% -20%, rgba(80,160,205,.30) 0%, rgba(80,160,205,0) 55%),
+                linear-gradient(135deg, #00213a 0%, #003a5c 38%, #004d73 52%, #003a5c 66%, #001c2e 100%);
+  --curve: clamp(26px, 4vw, 64px);
+}
+body { background: var(--pearl); background-image: radial-gradient(1200px 600px at 85% -10%, rgba(223,204,178,.18), transparent 70%); background-attachment: fixed; }
+.mast-top { background: linear-gradient(180deg, #ffffff 0%, #fbf8f1 100%) !important; }
+.mega, .util-panel, .search-results { background: linear-gradient(180deg, #ffffff, #fbf8f2); }
+.card, .btn-ghost, .btn-line-dark, .mobile-bar { background-color: #fffdf9; }
+.section-tint { background: linear-gradient(180deg, #f7f3ea, #f2ece0); }
+.results-sec { background: linear-gradient(180deg, #f8f2e7, #f3ebdc); }
+
+/* shining navy on every navy band */
+.promos, .events-sec, .dates-band, .statement, .reviews, .status, .cta { background-color: #002b45; }
+.promos, .events-sec, .dates-band { background-image: var(--navy-shine); }
+.reviews { background-image: url("../img/pattern-light.svg"), var(--navy-shine); background-size: 120px 120px, auto, auto; }
+.statement { background-image: linear-gradient(120deg, rgba(0,22,36,.55), rgba(0,58,92,.2)), url("../img/pattern-light.svg"), var(--navy-shine); background-size: auto, 120px 120px, auto; }
+.page-hero { background: radial-gradient(90% 120% at 80% 10%, rgba(90,170,215,.35), transparent 60%), linear-gradient(135deg, #001c2e, #003a5c 45%, #004d73 60%, #00213a); }
+.btn-navy, .btn-primary { background: linear-gradient(135deg, #003a5c, #00527a 55%, #003a5c); }
+.scrolled .mainnav { background-color: rgba(0, 43, 69, .92); }
+.promos::before, .events-sec::before, .dates-band::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.07) 48%, transparent 66%); background-size: 250% 100%; animation: sheen 9s ease-in-out infinite; }
+.promos, .events-sec, .dates-band { position: relative; }
+.promos-in, .events-in { position: relative; z-index: 1; }
+@keyframes sheen { 0% { background-position: 120% 0; } 60%, 100% { background-position: -120% 0; } }
+
+/* curved top and bottom edges (owner's sketch): the band dips in the middle at the top
+   and rises in the middle at the bottom. Only on navy bands that sit between light sections. */
+.curved {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2010%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%200C30%2010%2070%2010%20100%200V10H0Z%22/%3E%3C/svg%3E") top / 100% var(--curve) no-repeat,
+                linear-gradient(#000, #000) center / 100% calc(100% - 2 * var(--curve) + 2px) no-repeat,
+                url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2010%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%200H100V10C70%200%2030%200%200%2010Z%22/%3E%3C/svg%3E") bottom / 100% var(--curve) no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2010%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%200C30%2010%2070%2010%20100%200V10H0Z%22/%3E%3C/svg%3E") top / 100% var(--curve) no-repeat,
+                linear-gradient(#000, #000) center / 100% calc(100% - 2 * var(--curve) + 2px) no-repeat,
+                url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2010%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%200H100V10C70%200%2030%200%200%2010Z%22/%3E%3C/svg%3E") bottom / 100% var(--curve) no-repeat;
+  padding-top: calc(var(--curve) * .55); padding-bottom: calc(var(--curve) * .55);
+}
+.curved + .curved { margin-top: 0; }

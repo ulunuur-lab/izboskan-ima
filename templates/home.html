@@ -156,8 +156,7 @@
 
 {# 8. Universities our graduates study at: logos glide right-to-left along the band's curve #}
 {% if results and results.universities %}
-<div class="curve-wrap" style="--above:#f3ebdc;--below:#fbf9f4">
-<section class="unis curved" data-unis>
+<section class="unis" data-unis>
   <div class="unis-head">
     <span class="rule rule-cream"></span>
     <h2 class="eyebrow-title">{{ t("unis_title") }}</h2>
@@ -174,7 +173,6 @@
   </div>
   <p class="center"><a class="arrow-link arrow-light" href="{{ url('results') }}">{{ t("results_link") }}</a></p>
 </section>
-</div>
 {% endif %}
 
 {# 9. Moments (gallery row) #}

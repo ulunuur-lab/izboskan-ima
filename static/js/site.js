@@ -187,22 +187,17 @@
     var W, H, gap, total, offset = 0, last = null, paused = false;
     function layout() {
       W = track.clientWidth; H = track.clientHeight;
-      gap = W < 700 ? 150 : 230;
-      total = Math.max(items.length * gap, W + gap * 2);
+      var base = W < 700 ? 150 : 230;
+      gap = Math.max(base, (W + base) / items.length);   // even spacing, always enough logos to fill the row
+      total = items.length * gap;
     }
     function place() {
-      // The band is pinched in the middle (top edge dips, bottom edge rises) and wide at the sides,
-      // like the inside of a curved wall: logos are smaller in the middle, bigger at the sides,
-      // stay centred between the two curves and turn inward at the edges.
+      // flat: one straight row of equal-sized logos gliding right to left, soft fade at both edges
       items.forEach(function (el, i) {
         var x = ((i * gap - offset) % total + total) % total - gap;   // wraps around
         var u = Math.max(-1, Math.min(1, (x / W) * 2 - 1));            // -1 left edge .. 1 right edge
-        var k = u * u;                                                  // 0 in the middle, 1 at the edges
-        var sc = 0.74 + 0.42 * k;                                       // grows with the band's height
-        var turn = u * 38;                                              // faces the middle, like a concave wall
-        el.style.transform = "translate(" + x + "px," + (H / 2) + "px) translateY(-50%) perspective(700px) rotateY(" + turn + "deg) scale(" + sc + ")";
-        el.style.opacity = Math.max(0, 1 - Math.pow(Math.abs(u), 7));
-        el.style.zIndex = Math.round(k * 10);
+        el.style.transform = "translate(" + x + "px," + Math.max(0, H / 2 - 80) + "px)";   // same top line for all
+        el.style.opacity = Math.max(0, Math.min(1, (1 - Math.abs(u)) * 6));
       });
     }
     function tick(t) {

@@ -15,7 +15,7 @@ def flow(a, b):
     f = cv2.resize(f, (W, H)) * 2
     return cv2.GaussianBlur(f, (0, 0), 3)
 enc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", "30", "-i", "-",
-                        "-c:v", "libx264", "-preset", "slow", "-crf", "12", "-pix_fmt", "yuv420p", OUT], stdin=subprocess.PIPE)
+                        "-c:v", "libx264", "-preset", "slow", "-crf", "8", "-pix_fmt", "yuv420p", OUT], stdin=subprocess.PIPE)
 for i in range(S0 + X, E - X):
     enc.stdin.write(fr[i].tobytes())
 for k in range(X):

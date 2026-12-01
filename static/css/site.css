@@ -141,12 +141,14 @@ button { font: inherit; color: inherit; }
 /* School video (or photo): fills the whole hero behind the star figure and emblem.
    Layers: video -> navy shade -> star pattern + rosette -> emblem -> text. */
 .hero-film { position: absolute; inset: 0; z-index: 0; overflow: hidden; opacity: 0; animation: film-in 1.6s .1s var(--ease) forwards; }
-.hero-video, .hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; display: block; transform: scale(1.08); transform-origin: 0% 62%; filter: saturate(.8) contrast(1.06) brightness(.92); }
+.hero-video, .hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; display: block; transform: scale(1.08); transform-origin: 0% 62%; filter: saturate(.92) contrast(1.08) brightness(1.05); }
+/* brighter grade: dark only behind the text (left/bottom) and the emblem (right);
+   the building and the snowy alley in the middle stay light */
 .has-video .hero-shade { z-index: 1; background:
-  linear-gradient(90deg, rgba(0,20,32,.72) 0%, rgba(0,20,32,.32) 30%, rgba(0,29,44,.10) 47%, rgba(0,29,44,.42) 66%, rgba(0,29,44,.78) 100%),
-  linear-gradient(0deg, rgba(0,20,32,.70) 0%, rgba(0,20,32,0) 42%),
-  linear-gradient(180deg, rgba(0,29,44,.35) 0%, rgba(0,29,44,0) 22%),
-  rgba(0,56,83,.28); }
+  linear-gradient(90deg, rgba(0,20,32,.70) 0%, rgba(0,20,32,.30) 26%, rgba(0,29,44,0) 40%, rgba(0,29,44,0) 56%, rgba(0,29,44,.40) 70%, rgba(0,29,44,.72) 100%),
+  linear-gradient(0deg, rgba(0,20,32,.66) 0%, rgba(0,20,32,.18) 26%, rgba(0,20,32,0) 42%),
+  linear-gradient(180deg, rgba(0,29,44,.32) 0%, rgba(0,29,44,0) 20%); }
+.hero-film::after { content: ""; position: absolute; inset: 0; background: #0b4c6e; mix-blend-mode: soft-light; opacity: .6; pointer-events: none; }
 .has-video .hero-art { z-index: 2; background: none; }
 .has-video .hero-pattern { opacity: .55; }
 .has-video .rosette .ring { opacity: .42; }
@@ -635,7 +637,7 @@ button { font: inherit; color: inherit; }
   .hero-video, .hero-photo { transform: scale(1.22); transform-origin: 47% 100%; object-position: 47% 50%; }
   .has-video .rosette { top: 20%; }
   .has-video .hero-emblem { width: 24vw; right: 38vw; top: 20%; }
-  .has-video .hero-shade { background: linear-gradient(0deg, rgba(0,20,32,.92) 0%, rgba(0,20,32,.55) 38%, rgba(0,20,32,.15) 62%, rgba(0,29,44,.45) 100%), rgba(0,56,83,.25); }
+  .has-video .hero-shade { background: radial-gradient(circle at 50% 22%, rgba(0,29,44,.62) 0%, rgba(0,29,44,.3) 18%, rgba(0,29,44,0) 34%), linear-gradient(0deg, rgba(0,20,32,.9) 0%, rgba(0,20,32,.5) 34%, rgba(0,20,32,.05) 56%, rgba(0,29,44,.4) 100%); }
   .hero-copy .btn { width: 100%; }
   .hero-pause { top: 16px; bottom: auto; left: 16px; right: auto; width: 42px; height: 42px; }
   .explore { grid-template-columns: 1fr; }

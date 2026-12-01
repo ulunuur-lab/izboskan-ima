@@ -686,7 +686,7 @@ button { font: inherit; color: inherit; }
   :root { --navh: 49px; }
   .masthead { background: transparent; box-shadow: none; }
   .mast-top { background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.06); position: relative; z-index: 2; }
-  .mainnav { background: rgba(0, 46, 70, .315); background-image: none; box-shadow: none; border-top: 1px solid rgba(223,204,178,.28); border-bottom: 1px solid rgba(223,204,178,.38); -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%); transition: background-color .4s var(--ease); }
+  .mainnav { background: rgba(0, 46, 70, .16); background-image: none; box-shadow: none; border-top: 1px solid rgba(223,204,178,.28); border-bottom: 1px solid rgba(223,204,178,.38); -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%); transition: background-color .4s var(--ease); }
   .mainnav::before { content: ""; position: absolute; inset: 0; background: url("../img/pattern-light.svg") 0 0 / 64px 64px; opacity: .9; pointer-events: none; }
   .nav-cols { position: relative; }
   .nav-col + .nav-col .nav-btn { border-left: 1px solid rgba(223,204,178,.18); }

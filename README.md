@@ -33,6 +33,10 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
 ## Publishing
+
+**Vercel:** imported from GitHub (project `izboskan-ima`, https://izboskan-ima.vercel.app). `vercel.json` holds the build settings; every push to `main` redeploys.
+
+**GitHub Pages (alternative):**
 Every push to `main` runs the tests and publishes the site (`.github/workflows/pages.yml`).
 It also rebuilds nightly so past events move to "past".
 

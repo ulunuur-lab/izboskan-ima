@@ -758,7 +758,7 @@ body { background: var(--pearl); background-image: radial-gradient(1200px 600px 
   background-image: url("../img/pattern-light.svg"), var(--navy-shine); background-size: 120px 120px, auto, auto; }
 .unis-head { padding-top: clamp(64px, 7vw, 96px); }
 .unis .eyebrow-title { margin-bottom: 0; }
-.unis-track { position: relative; height: clamp(250px, 24vw, 320px); margin: 10px 0 8px; }
+.unis-track { position: relative; height: clamp(250px, 24vw, 320px); margin: 0 0 4px; }
 .uni { position: absolute; left: 0; top: 0; width: 170px; margin-left: -85px; display: flex; flex-direction: column; align-items: center; gap: 12px; will-change: transform, opacity; }
 .uni-logo { width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; position: relative;
   background: radial-gradient(circle at 35% 30%, #ffffff, #f3ece0 70%); box-shadow: 0 10px 30px rgba(0,10,20,.45), 0 0 0 1px rgba(223,204,178,.7), 0 0 0 6px rgba(223,204,178,.12); }

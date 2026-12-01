@@ -769,3 +769,19 @@ body { background: var(--pearl); background-image: radial-gradient(1200px 600px 
 .unis .arrow-light { color: var(--cream); padding-bottom: clamp(56px, 6vw, 84px); display: inline-flex; }
 .unis .arrow-light:hover { color: #fff; }
 @media (max-width: 760px) { .uni { width: 120px; margin-left: -60px; } .uni-logo { width: 84px; height: 84px; } .uni-logo span { font-size: 1.05rem; } .uni-name { font-size: 11.5px; max-width: 120px; } .unis-track { height: 240px; } }
+
+/* Dec 1: the owner wants the school video at its original brightness.
+   No colour filter, no navy tint; only a soft shadow right behind the text (bottom-left)
+   and a faint glow behind the emblem so both stay readable. */
+.hero-video, .hero-photo { filter: none; }
+.has-video .hero-shade { background:
+  radial-gradient(60% 75% at 0% 100%, rgba(0,20,32,.62) 0%, rgba(0,20,32,.30) 45%, rgba(0,20,32,0) 75%),
+  radial-gradient(22% 30% at 88% 82%, rgba(0,20,32,.50) 0%, rgba(0,20,32,0) 70%),
+  linear-gradient(180deg, rgba(0,20,32,.62) 0, rgba(0,20,32,.38) 49px, rgba(0,20,32,0) 110px); }
+.nav-btn { text-shadow: 0 1px 2px rgba(0,15,25,.7), 0 0 12px rgba(0,15,25,.55); }
+.has-video .hero-pattern { opacity: .3; }
+@media (max-width: 760px) {
+  .has-video .hero-shade { background:
+    linear-gradient(0deg, rgba(0,20,32,.70) 0%, rgba(0,20,32,.35) 30%, rgba(0,20,32,0) 52%),
+    radial-gradient(40% 22% at 50% 22%, rgba(0,20,32,.35) 0%, rgba(0,20,32,0) 70%); }
+}

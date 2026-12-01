@@ -785,3 +785,41 @@ body { background: var(--pearl); background-image: radial-gradient(1200px 600px 
     linear-gradient(0deg, rgba(0,20,32,.70) 0%, rgba(0,20,32,.35) 30%, rgba(0,20,32,0) 52%),
     radial-gradient(40% 22% at 50% 22%, rgba(0,20,32,.35) 0%, rgba(0,20,32,0) 70%); }
 }
+
+/* ------------------------------------------------ Dec 1: gold leaf accents (owner approved the gold, not the arch frames) */
+:root {
+  --gold: linear-gradient(135deg, #8a6a2f 0%, #e9d08c 28%, #b8893b 48%, #f6e7b4 66%, #a17a36 100%);
+  --gold-deep: linear-gradient(135deg, #6e5220 0%, #b8893b 35%, #8a6a2f 55%, #c9a45a 75%, #7a5c26 100%); /* for light backgrounds */
+  --gold-solid: #c9a45a;
+  --gold-line: linear-gradient(90deg, transparent, #b8893b 25%, #f0dc9e 50%, #b8893b 75%, transparent);
+  --star8: polygon(50% 0, 64.6% 14.6%, 85.4% 14.6%, 85.4% 35.4%, 100% 50%, 85.4% 64.6%, 85.4% 85.4%, 64.6% 85.4%, 50% 100%, 35.4% 85.4%, 14.6% 85.4%, 14.6% 64.6%, 0 50%, 14.6% 35.4%, 14.6% 14.6%, 35.4% 14.6%);
+}
+/* gold text on navy */
+.statement-title, .numbers dt, .datebox strong, .eyebrow-title, .footer-name, .lockup span,
+.medal.gold strong, .results-sec .medal.gold strong {
+  background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 0;
+}
+/* deeper gold on the light (pearl / ivory) sections so it stays readable */
+.big-stats dt, .why-n, .step-n {
+  background: var(--gold-deep); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 0;
+}
+.kicker, .news-sec .kicker { color: #d8b56a; }
+.ncard .kicker { color: #9a7432; }
+
+/* section divider: a gold hairline with the logo's 8-point star in the middle */
+.rule, .rule-cream { position: relative; width: 200px; height: 1px; background: var(--gold-line); margin: 0 auto 26px; }
+.rule::after { content: ""; position: absolute; left: 50%; top: 50%; width: 15px; height: 15px; transform: translate(-50%, -50%); background: var(--gold); clip-path: var(--star8); }
+.rule-left { margin-left: 0; background: linear-gradient(90deg, #b8893b, #f0dc9e 40%, transparent); }
+.rule-left::after { left: 0; transform: translate(0, -50%); }
+
+/* gold buttons and frames */
+.btn-gold { background: var(--gold); color: #1c1406; border: 0; box-shadow: 0 8px 22px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.5); transition: filter .3s, transform .3s; }
+.btn-gold:hover { color: #1c1406; filter: brightness(1.08); transform: translateY(-1px); }
+.datebox { border-color: rgba(216,181,106,.85); }
+.event-col:hover .datebox { background: var(--gold); color: #1c1406; }
+.event-col:hover .datebox strong { -webkit-text-fill-color: #1c1406; }
+.mega { border-top: 3px solid transparent; border-image: var(--gold) 1; }
+.numbers { border-top-color: rgba(216,181,106,.45); }
+.slider-ctl > button, .unis .arrow-light { border-color: rgba(216,181,106,.7); }
+.sdot.on { background: #d8b56a; }
+.mast-top { box-shadow: inset 0 -1px 0 rgba(184,137,59,.35); }

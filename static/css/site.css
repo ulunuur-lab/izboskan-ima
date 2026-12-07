@@ -837,3 +837,22 @@ body { background: var(--pearl); background-image: radial-gradient(1200px 600px 
 @media (max-width: 760px) { .unis .uni-logo { width: 96px; height: 96px; } }
 .unis .uni-logo { overflow: hidden; }
 .unis .uni-logo.has-img img { width: 84%; height: 84%; }
+
+/* statement band: curved top only, flat bottom (Dec 7) */
+.curved.curved-top {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2010%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%200C30%2010%2070%2010%20100%200V10H0Z%22/%3E%3C/svg%3E") top / 100% var(--curve) no-repeat, linear-gradient(#000,#000) bottom / 100% calc(100% - var(--curve) + 1px) no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2010%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%200C30%2010%2070%2010%20100%200V10H0Z%22/%3E%3C/svg%3E") top / 100% var(--curve) no-repeat, linear-gradient(#000,#000) bottom / 100% calc(100% - var(--curve) + 1px) no-repeat;
+  padding-bottom: 0;
+}
+/* statement band: bold, bright text instead of gold so it reads clearly */
+.statement .statement-title, .statement .numbers dt, .statement .lockup span {
+  background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: currentColor;
+}
+.statement .statement-title { color: #ffffff; font-weight: 700; text-shadow: 0 2px 18px rgba(0,15,25,.45); }
+.statement .numbers dt { color: #ffffff; font-weight: 700; }
+.statement .numbers dd { color: #9fd3f0; font-weight: 700; }
+.statement .lockup span { color: #ffffff; }
+.statement .lockup strong { color: #9fd3f0; }
+.statement .numbers { border-top-color: rgba(159,211,240,.45); }
+.statement .btn-gold { background: #ffffff; color: var(--navy); box-shadow: 0 8px 22px rgba(0,0,0,.25); }
+.statement .btn-gold:hover { background: #9fd3f0; color: var(--navy-3); }

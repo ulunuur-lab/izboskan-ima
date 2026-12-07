@@ -46,14 +46,28 @@ winners:             # category: olympiad / ielts / cefr / sat / other; photo: a
     category: olympiad
     badge: {uz: Bronza · Fizika, ru: Бронза · Физика, en: Bronze · Physics}
 
-# Universities where graduates study (home page carousel). SAMPLE list - replace with the real one.
-# logo: put the file in assets/universities/ (PNG with transparent background or SVG), e.g. assets/universities/nuu.png
+# Universities where graduates study (home page carousel). Logos: assets/universities/<file>.webp
+# Entries without a logo show their short name until a logo is added.
 universities:
-  - {short: "NUU", name: {uz: "O‘zbekiston Milliy universiteti", ru: "Национальный университет Узбекистана", en: "National University of Uzbekistan"}}
-  - {short: "TATU", name: {uz: "Toshkent axborot texnologiyalari universiteti", ru: "Ташкентский университет информационных технологий", en: "Tashkent University of Information Technologies"}}
-  - {short: "IUT", name: {uz: "Toshkentdagi Inha universiteti", ru: "Университет Инха в Ташкенте", en: "Inha University in Tashkent"}}
-  - {short: "WIUT", name: {uz: "Toshkentdagi Vestminster xalqaro universiteti", ru: "Международный университет Вестминстер в Ташкенте", en: "Westminster International University in Tashkent"}}
-  - {short: "TTPU", name: {uz: "Toshkentdagi Turin politexnika universiteti", ru: "Туринский политехнический университет в Ташкенте", en: "Turin Polytechnic University in Tashkent"}}
-  - {short: "NewUU", name: {uz: "Yangi O‘zbekiston universiteti", ru: "Университет Новый Узбекистан", en: "New Uzbekistan University"}}
-  - {short: "ADU", name: {uz: "Andijon davlat universiteti", ru: "Андижанский государственный университет", en: "Andijan State University"}}
-  - {short: "AU", name: {uz: "Amity universiteti, Toshkent", ru: "Университет Амити в Ташкенте", en: "Amity University Tashkent"}}
+  - {short: "TDIU", logo: "assets/universities/tdiu.webp", name: {uz: "Toshkent davlat iqtisodiyot universiteti", ru: "Ташкентский государственный экономический университет", en: "Tashkent State University of Economics"}}
+  - {short: "JIDU", logo: "assets/universities/uwed.webp", name: {uz: "Jahon iqtisodiyoti va diplomatiya universiteti", ru: "Университет мировой экономики и дипломатии", en: "University of World Economy and Diplomacy"}}
+  - {short: "TDYU", logo: "assets/universities/tdyu.webp", name: {uz: "Toshkent davlat yuridik universiteti", ru: "Ташкентский государственный юридический университет", en: "Tashkent State University of Law"}}
+  - {short: "TATU", logo: "assets/universities/tatu.webp", name: {uz: "Toshkent axborot texnologiyalari universiteti", ru: "Ташкентский университет информационных технологий", en: "Tashkent University of Information Technologies"}}
+  - {short: "TDSHU", logo: "assets/universities/tdshu.webp", name: {uz: "Toshkent davlat sharqshunoslik universiteti", ru: "Ташкентский государственный университет востоковедения", en: "Tashkent State University of Oriental Studies"}}
+  - {short: "TIQXMMI", logo: "assets/universities/tiqxmmi.webp", name: {uz: "TIQXMMI Milliy tadqiqot universiteti", ru: "Национальный исследовательский университет ТИИИМСХ", en: "TIIAME National Research University"}}
+  - {short: "AndQXAI", logo: "assets/universities/andqxai.webp", name: {uz: "Andijon qishloq xo‘jaligi va agrotexnologiyalar instituti", ru: "Андижанский институт сельского хозяйства и агротехнологий", en: "Andijan Institute of Agriculture and Agrotechnologies"}}
+  - {short: "ADU", logo: "assets/universities/adu.webp", name: {uz: "Andijon davlat universiteti", ru: "Андижанский государственный университет", en: "Andijan State University"}}
+  - {short: "ADCHTI", logo: "assets/universities/adchti.webp", name: {uz: "Andijon davlat chet tillari instituti", ru: "Андижанский государственный институт иностранных языков", en: "Andijan State Institute of Foreign Languages"}}
+  - {short: "TTA", logo: "assets/universities/tta.webp", name: {uz: "Toshkent tibbiyot akademiyasi", ru: "Ташкентская медицинская академия", en: "Tashkent Medical Academy"}}
+  - {short: "WIUT", logo: "assets/universities/wiut.webp", name: {uz: "Toshkentdagi Vestminster xalqaro universiteti", ru: "Международный университет Вестминстер в Ташкенте", en: "Westminster International University in Tashkent"}}
+  - {short: "Webster", logo: "assets/universities/webster.webp", name: {uz: "Webster universiteti, Toshkent", ru: "Университет Вебстера в Ташкенте", en: "Webster University Tashkent"}}
+  - {short: "TTPU", logo: "assets/universities/ttpu.webp", name: {uz: "Toshkentdagi Turin politexnika universiteti", ru: "Туринский политехнический университет в Ташкенте", en: "Turin Polytechnic University in Tashkent"}}
+  - {short: "NewUU", logo: "assets/universities/newuu.webp", name: {uz: "Yangi O‘zbekiston universiteti", ru: "Университет Новый Узбекистан", en: "New Uzbekistan University"}}
+  - {short: "CSU", logo: "assets/universities/csu.webp", name: {uz: "Kolorado shtat universiteti (AQSh)", ru: "Университет штата Колорадо (США)", en: "Colorado State University (USA)"}}
+  - {short: "Deakin", logo: "assets/universities/deakin.webp", name: {uz: "Deakin universiteti (Avstraliya)", ru: "Университет Дикина (Австралия)", en: "Deakin University (Australia)"}}
+  - {short: "RMIT", logo: "assets/universities/rmit.webp", name: {uz: "RMIT universiteti (Avstraliya)", ru: "Университет RMIT (Австралия)", en: "RMIT University (Australia)"}}
+  - {short: "Macquarie", logo: "assets/universities/macquarie.webp", name: {uz: "Makkuori universiteti (Avstraliya)", ru: "Университет Маккуори (Австралия)", en: "Macquarie University (Australia)"}}
+  - {short: "Sydney", logo: "assets/universities/sydney.webp", name: {uz: "Sidney universiteti (Avstraliya)", ru: "Сиднейский университет (Австралия)", en: "The University of Sydney (Australia)"}}
+  - {short: "NUU", logo: "", name: {uz: "O‘zbekiston Milliy universiteti", ru: "Национальный университет Узбекистана", en: "National University of Uzbekistan"}}
+  - {short: "IUT", logo: "", name: {uz: "Toshkentdagi Inha universiteti", ru: "Университет Инха в Ташкенте", en: "Inha University in Tashkent"}}
+  - {short: "AU", logo: "", name: {uz: "Amity universiteti, Toshkent", ru: "Университет Амити в Ташкенте", en: "Amity University Tashkent"}}

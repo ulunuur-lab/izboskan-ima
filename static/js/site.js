@@ -196,7 +196,7 @@
       items.forEach(function (el, i) {
         var x = ((i * gap - offset) % total + total) % total - gap;   // wraps around
         var u = Math.max(-1, Math.min(1, (x / W) * 2 - 1));            // -1 left edge .. 1 right edge
-        el.style.transform = "translate(" + x + "px," + Math.max(0, H / 2 - 80) + "px)";   // same top line for all
+        el.style.transform = "translate(" + x + "px," + Math.max(0, H / 2 - 92) + "px)";   // same top line for all
         el.style.opacity = Math.max(0, Math.min(1, (1 - Math.abs(u)) * 6));
       });
     }
